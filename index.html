@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edyth Wong | UX & Service Design Professional</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+        
+        /* 自訂隱藏捲軸，讓左側 sidebar 更美觀 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* 專案大圖的 Hover 平滑放大特效 */
+        .project-card:hover img {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        
+        <!-- 左側固定欄 (Sidebar) -->
+        <aside class="w-full md:w-[280px] lg:w-[320px] md:fixed md:h-screen md:overflow-y-auto no-scrollbar border-r border-gray-100 bg-white z-20 flex flex-col justify-between p-10 md:p-12">
+            <div>
+                <!-- 個人 Logo (已放大以對齊名字寬度) -->
+                <img src="images/edyth_logo.gif" alt="Edyth Wong Logo" class="w-36 h-auto object-contain mb-8">
+                
+                <!-- 名字與職稱 -->
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">Edyth Wong</h1>
+                <h2 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-6">User Experience | Service Design</h2>
+                
+                <!-- 簡介 -->
+                <div class="text-sm text-gray-500 leading-loose mb-8 space-y-4">
+                    <p>
+                        <span class="font-semibold text-gray-800">Customer Experience and UX professional</span> with 4+ years of experience optimizing end-to-end customer journeys across digital platforms and financial systems.
+                    </p>
+                    <p>
+                        With a background in Psychology, I leverage Voice-of-Customer (VoC) analytics, behavioral insights, and Design Thinking to drive product innovation. I am adept at utilizing AI-enabled tools and quantitative data to define core problem statements, translating deep research into actionable CX strategies across omnichannel touchpoints.
+                    </p>
+                </div>
+                
+                <!-- LinkedIn Icon (已加上專屬連結) -->
+                <a href="https://www.linkedin.com/in/edyth-wong-uxspecialist/" target="_blank" class="inline-block text-gray-400 hover:text-gray-900 transition-colors mb-12">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+            </div>
+
+            <!-- 導航選單 (新增 Contact 與 Resume) -->
+            <nav class="flex flex-col gap-6 pb-8 md:pb-0">
+                <a href="index.html" class="text-xs font-bold tracking-[0.2em] text-gray-900 uppercase">Home</a>
+                <a href="about.html" class="text-xs font-bold tracking-[0.2em] text-gray-400 hover:text-gray-900 transition-colors uppercase">About</a>
+                <a href="CV_Edyth Wong.pdf" target="_blank" class="text-xs font-bold tracking-[0.2em] text-gray-400 hover:text-gray-900 transition-colors uppercase">Resume</a>
+            </nav>
+        </aside>
+
+        <!-- 右側主要內容區塊 -->
+        <main class="flex-1 md:ml-[280px] lg:ml-[320px] p-6 md:p-12 lg:p-16 xl:p-24 bg-white">
+            
+            <!-- 專案展示 (2x2 Grid) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto mb-32">
+                
+                <!-- Project 1: Trip.com (首選旗艦專案) -->
+                <a href="trip.html" class="group block cursor-pointer">
+                    <div class="overflow-hidden rounded-xl bg-gray-50 border border-gray-100 mb-4 shadow-sm">
+                        <img src="images/proj_trip.jpg" alt="Trip.com Project" class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">Trip.com</h3>
+                    <p class="text-sm text-gray-500 mt-1">Conversational UI & Internal Tool Design • AI-Driven CX Ecosystem</p>
+                </a>
+
+                <!-- Project 2: Storius -->
+                <a href="storius.html" class="group block cursor-pointer">
+                    <div class="overflow-hidden rounded-xl bg-gray-50 border border-gray-100 mb-4 shadow-sm">
+                        <img src="images/proj_storius.jpg" alt="Storius Project" class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-teal-500 transition-colors">Storius</h3>
+                    <p class="text-sm text-gray-500 mt-1">UX Design & Feature Optimization • Audio Tour Experience</p>
+                </a>
+
+                <!-- Project 3: nHance -->
+                <a href="nhance.html" class="group block cursor-pointer">
+                    <div class="overflow-hidden rounded-xl bg-gray-50 border border-gray-100 mb-4 shadow-sm">
+                        <img src="images/proj_nhance.png" alt="nHance Project" class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-red-700 transition-colors">nHance</h3>
+                    <p class="text-sm text-gray-500 mt-1">End-to-End UX/UI Design • Health & Wellness App</p>
+                </a>
+
+                <!-- Project 4: M+ -->
+                <a href="mplus.html" class="group block cursor-pointer">
+                    <div class="overflow-hidden rounded-xl bg-gray-50 border border-gray-100 mb-4 shadow-sm">
+                        <img src="images/proj_mplus.jpg" alt="M+ Project" class="w-full h-auto aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 group-hover:text-gray-600 transition-colors">M+ Museum</h3>
+                    <p class="text-sm text-gray-500 mt-1">Service Design & Blueprinting • Art Museum</p>
+                </a>
+
+            </div>
+
+            <!-- 合作公司 Logo 區塊 (字體放大) -->
+           <section class="mb-32">
+                <h3 class="text-center text-2xl font-bold text-gray-900 mb-12">Companies I have worked with</h3>
+                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-14 opacity-80">
+                    <img src="images/logo_trip.png" alt="Trip" class="h-10 md:h-15 object-contain">
+                    <img src="images/logo_kiddo.png" alt="Kiddo" class="h-6 md:h-10 object-contain">
+                    <img src="images/logo_lenovo.png" alt="Lenovo" class="h-12 md:h-20 object-contain">
+                    <img src="images/logo_storius.png" alt="Storius" class="h-10 md:h-15 object-contain">
+                    <img src="images/logo_nhance.png" alt="nHance" class="h-10 md:h-14 object-contain">
+                    <img src="images/logo_easyship.png" alt="Easyship" class="h-8 md:h-12 object-contain">
+                </div>
+            </section>
+
+            <!-- 推薦信 (Endorsement) 區塊 (字體放大與層級調整) -->
+            <section class="max-w-4xl mx-auto mb-16">
+                <h3 class="text-center text-2xl font-bold text-gray-900 mb-12">Endorsement</h3>
+                
+                <div class="bg-gray-50 p-10 md:p-14 rounded-xl border border-gray-100">
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-6 mb-8">
+                        <img src="images/kaleb_avatar.jpg" alt="Kaleb Cardenas Z" class="w-20 h-20 rounded-full object-cover shadow-sm">
+                        <div class="text-center md:text-left flex flex-col justify-center">
+                            <!-- 層級 1: 名字 -->
+                            <h4 class="font-bold text-gray-900 text-xl">Kaleb Cardenas Z</h4>
+                            <!-- 層級 2: 職稱 -->
+                            <p class="font-medium text-gray-700 text-sm mt-1">Leading strategy through Service Design at Grand.</p>
+                            <!-- 層級 3: 地點 (加入小 icon 提升設計感) -->
+                            <p class="text-xs text-gray-400 mt-1.5 flex items-center justify-center md:justify-start gap-1">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                                Madrid, Community of Madrid, Spain
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-base text-gray-700 leading-loose">
+                        Edyth is a full-stack designer. He understands the nature of human behaviour, which allows him to deliver seamless and engaging user experiences. His artistic approach and his capacity to structure a project road map make him an independent designer when it comes to making informed decisions for a project. Yet, Edyth is a collaborative person, it's easy and pleasant to work with him. He is open to trying new things and learning from his peers. I'm sure he will fit in any team he joins in his future working ventures.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

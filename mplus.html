@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M+ Project | Edyth Wong</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+        /* M+ 品牌主色設定 (極簡黑白風格) */
+        .text-mplus { color: #000000; } 
+        .bg-mplus { background-color: #111111; }
+        .bg-mplus-light { background-color: #F7F7F9; }
+        
+        /* 進度條橫線 */
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e5e7eb;
+            z-index: -1;
+            transform: translateY(-50%);
+        }
+
+        /* 隱藏滾動條 */
+        .hide-scroll-bar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hide-scroll-bar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <nav class="bg-gray-900 text-white px-8 py-6 flex justify-between items-center shadow-md relative z-20">
+        <a href="index.html" class="text-base font-semibold hover:text-gray-300 transition flex items-center gap-2">
+            &larr; Back to Home
+        </a>
+    </nav>
+
+    <!-- Hero Image -->
+    <!-- Hero Image 加上標題疊加層 -->
+    <header class="w-full relative">
+        <img src="images/mplus_hero.jpg" alt="M+ Banner" class="w-full h-[50vh] md:h-[70vh] object-cover block filter brightness-75">
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+            <h1 class="text-6xl md:text-8xl font-bold text-white tracking-tight mb-4">M+</h1>
+            <p class="text-lg md:text-2xl text-white font-medium max-w-3xl drop-shadow-md">
+                Conceive a better visitors' experience for M+ via service design and UX/UI design
+            </p>
+        </div>
+    </header>
+
+    <!-- 專案基本資訊 -->
+    <section class="max-w-6xl mx-auto px-6 pt-16 pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-left border-b border-gray-200 pb-12">
+            <div>
+                <h4 class="text-lg font-bold text-mplus mb-4">Duration</h4>
+                <p class="text-gray-600 text-sm">2 weeks (Dec 2021)</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-mplus mb-4">Deliverables</h4>
+                <ul class="text-gray-600 text-sm space-y-1 list-disc list-inside">
+                    <li>MVP</li>
+                    <li>Service Blueprint</li>
+                    <li>Research report</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-mplus mb-4">Team</h4>
+                <ul class="text-gray-600 text-sm space-y-1">
+                    <li>Edyth Wong (UX/UI designer)</li>
+                    <li>Cici Szeto (UX/UI designer)</li>
+                    <li>Rosita Lee (UX/UI designer)</li>
+                    <li>Isabell Chan (UX/UI designer)</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-mplus mb-4">Project tags</h4>
+                <ul class="text-gray-600 text-sm space-y-1 list-disc list-inside">
+                    <li>Service design</li>
+                    <li>UX/UI design</li>
+                    <li>Art Museum</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 黏性進度條 (Sticky Progress Bar) -->
+    <div id="sticky-progress" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md py-4 hidden md:block transition-all duration-300 w-full mb-12 shadow-sm border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-6 relative flex items-center justify-between">
+            <div class="absolute left-[5%] right-[5%] top-[35%] h-[2px] bg-gray-200 z-0"></div>
+
+            <a href="#overview" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="overview">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-800 bg-gray-800 text-white flex items-center justify-center text-lg font-bold transition-colors duration-300">1</div>
+                <span class="step-text text-sm font-bold text-gray-900 transition-colors duration-300">Overview</span>
+            </a>
+            <a href="#research" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="research">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">2</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Research</span>
+            </a>
+            <a href="#synthesis" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="synthesis">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">3</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Synthesis</span>
+            </a>
+            <a href="#ideation" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="ideation">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">4</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Ideation</span>
+            </a>
+            <a href="#prototype" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="prototype">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">5</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Prototype</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Section 1: Overview -->
+    <section id="overview" class="mb-24 scroll-mt-20">
+        
+        <!-- Quote 區塊 -->
+        <div class="bg-mplus-light py-16 px-6 text-center mb-16">
+            <h3 class="text-2xl md:text-3xl font-medium text-gray-800 mb-4">"M+ is more than just a building."</h3>
+            <p class="text-gray-500">Stephanie Bailey</p>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-mplus mb-16">Overview</h2>
+            
+            <div class="max-w-4xl mx-auto space-y-6 text-gray-700 leading-relaxed text-lg mb-16">
+                <p>
+                    It all started when our teammates visited M+ one week before the service design model. While the gallery and art piece is undoubtedly a sight to behold, we were also able to have a smooth visiting process from booking to leaving. But is the whole visiting process already perfect, or are there still any gaps that need to be filled?
+                </p>
+                <p>
+                    As a result, we're interested in finding out visitors' possible pain points and how M+ can provide a better way for visitors to see, experience, and connect to themselves, others, and the broader world through arts and visual culture.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <img src="images/mplus_architecture.png" alt="M+ Architecture" class="w-full h-auto shadow-sm">
+                <div>
+                    <h3 class="text-2xl font-bold text-mplus mb-6">Background</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        M+ is Asia's first global museum of contemporary visual culture and one of the world's largest museums of modern and contemporary art. The museum is located in the West Kowloon Cultural District of the Kowloon Peninsula and features 65,000 square metres of exploration including 33 galleries, three cinemas, a Learning Hub, a Research center, and museum shops.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        There are four permanent collections in the M+ collective, all rooted in Asia. During the first year of opening, M+ exhibitions will be free to all visitors.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Research -->
+    <section id="research" class="bg-mplus-light py-20 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-mplus mb-16">Research</h2>
+
+            <!-- Research Objective & Strategy Boxes -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-24">
+                <div class="lg:col-span-5 flex flex-col justify-center">
+                    <p class="text-gray-700 mb-6 text-lg">With the tight 2-weeks time frame in mind, we start by asking ourselves the research objective.</p>
+                    <h3 class="font-bold text-mplus mb-4 text-lg">Research Objective:</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-3">
+                        <li>To identify the current operation and the visitor service planning of M+</li>
+                        <li>To determine any pain points or gains during the visiting experience.</li>
+                        <li>To understand what reasons lead/stop visitors from revisiting and supporting M+.</li>
+                    </ul>
+                </div>
+                
+                <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="font-bold text-center mb-4 text-mplus">Need</h4>
+                        <p class="text-sm text-gray-600 mb-3">What is the pain point during the whole visiting process?</p>
+                        <p class="text-sm text-gray-600">What are the potential features or information visitors are demanding?</p>
+                    </div>
+                    <div class="bg-[#D3DCE6] p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="font-bold text-center mb-4 text-mplus">Drivers</h4>
+                        <p class="text-sm text-gray-800 mb-3">What is the demographic of M+ visitors?</p>
+                        <p class="text-sm text-gray-800 mb-3">What Intrinsic and Extrinsic prompts affect people to visit a museum?</p>
+                        <p class="text-sm text-gray-800">How can we enrich the visitors after they visit the museum?</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="font-bold text-center mb-4 text-mplus">Engagement</h4>
+                        <p class="text-sm text-gray-600 mb-3">During the visiting process, what are the touchpoints (from booking to leaving)?</p>
+                        <p class="text-sm text-gray-600 mb-3">Which stakeholders are involved in delivering the service?</p>
+                        <p class="text-sm text-gray-600">How can we increase engagement during the visiting process?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Field Study & Observation -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24">
+                <div class="order-2 lg:order-1 flex flex-col justify-center gap-6">
+                    <div class="flex gap-4 justify-center lg:justify-start">
+                        <div class="bg-[#FBE455] text-gray-900 p-4 rounded shadow-sm font-medium w-32 text-center text-sm">1. Experts who are experienced in exhibition/museum</div>
+                        <div class="bg-[#FBE455] text-gray-900 p-4 rounded shadow-sm font-medium w-32 text-center text-sm flex items-center justify-center">2. M+ visitors</div>
+                        <div class="bg-[#FBE455] text-gray-900 p-4 rounded shadow-sm font-medium w-32 text-center text-sm flex items-center justify-center">3. M+ staffs</div>
+                    </div>
+                    <p class="text-sm text-gray-500 text-center lg:text-left">Interview target groups</p>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <h3 class="text-2xl font-bold text-mplus mb-6">Field study with interview & observation</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        To answer the questions from the needs and drivers regarding the visitors' point of view, we believed that it would be better to conduct a semi-structured interview and a field study on the inside and the surroundings of M+.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        A set of questions is prepared for people who have visited M+ and people who have not/prepared to go to M+, and we ask them to tell us the general feeling on the whole visiting experience (From booking to exiting), the reasons they have decided to pay a visit to M+, any specific touchpoints that made their stay memorable, and their preference when visiting the museum. We interviewed 8-10 groups on the site to gain fair results, with different age groups, genders, and nationalities.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Visitor Groups Analysis -->
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 mb-24">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <p class="text-gray-700 leading-relaxed">
+                            From this point, we can roughly identify the visitors into two groups, the one who has a specific art knowledge and passion for art, so they will be more strategic when visiting a museum, versus the fun-seeking visitors. The latter come to explore the new art museum and prefer wandering around the galleries.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            Following the interview, we continued our study inside the museum. At the same time, we tried to observe and identify all the physical touchpoints and the correlated staff that perform the front-line service. We have determined that there are five main types of front-line staff on the gallery floor: the securities, the crowd controls in the front door, the docents, the customer service assistants, and the young helper around the art piece. These observations enhance us to have rough ideas on the service blueprints that we are going to work on.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <h4 class="font-bold text-mplus border-b pb-2">Interview questions for M+ visitors</h4>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <span class="bg-[#A7C8F2] text-gray-900 px-4 py-2 rounded shadow-sm text-sm font-medium whitespace-nowrap">Booking process</span>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>1) How do you feel about the booking system?</li>
+                                <li>2) Do the booking policy make sense to you?</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <span class="bg-[#A7C8F2] text-gray-900 px-4 py-2 rounded shadow-sm text-sm font-medium whitespace-nowrap">Entrance process</span>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>1) How do you feel about the arrangement of entrance process?</li>
+                                <li>2) Do you have any similar experience before in other museum visit/ exhibition?</li>
+                            </ul>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 items-start">
+                            <span class="bg-[#A7C8F2] text-gray-900 px-4 py-2 rounded shadow-sm text-sm font-medium whitespace-nowrap">Exhibition</span>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>1) What do you think about the crowd control in M+? Is the visiting experience smooth enough?</li>
+                                <li>2) Can you share your experience of visiting museum in general? (Will you prefer skim through the exhibits or will you spend time to read the caption?)</li>
+                                <li>3) How do you think about the instruction is clear enough for you during the whole process?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- In-depth interview with Experts -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+                <div class="order-2 lg:order-1 grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="bg-[#7BCAC4] text-gray-900 p-4 rounded shadow-sm text-sm">the exhibits suit adult more than kids.</div>
+                    <div class="bg-[#7BCAC4] text-gray-900 p-4 rounded shadow-sm text-sm">the environment is inclusive, there are many extraordinary services, such as cafe shop etc...</div>
+                    <div class="bg-[#7BCAC4] text-gray-900 p-4 rounded shadow-sm text-sm">Crowd control is quite good, but the length of Line up is too long, so experts will prefer skip some visitings.</div>
+                    <div class="bg-[#7BCAC4] text-gray-900 p-4 rounded shadow-sm text-sm">some of the exhibits are not special, the quality of the arts level need to be upgrade.</div>
+                    <div class="bg-[#7BCAC4] text-gray-900 p-4 rounded shadow-sm text-sm">can provide more diverse arts</div>
+                    <div class="bg-[#7BCAC4] text-gray-900 p-4 rounded shadow-sm text-sm">Marketing promotion is not good enough</div>
+                    <div class="bg-[#7BCAC4] text-gray-900 p-4 rounded shadow-sm text-sm">spacious enough for the exhibits.</div>
+                    <div class="bg-[#7BCAC4] text-gray-900 p-4 rounded shadow-sm text-sm">As for kids can provide some hand-on objects or audio effects.</div>
+                    <div class="bg-[#7BCAC4] text-gray-900 p-4 rounded shadow-sm text-sm">The museum is like a amusement park rather than a art museum</div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <h3 class="text-2xl font-bold text-mplus mb-6">In-depth interview with some of the experts & art enthusiasts</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        To grasp a better understanding of what value can M+ provide to the visitors, we are lucky to invite some of the art enthusiasts and the experts in the field to have an in-depth conversation on what drives them to revisit a museum, what do they think about the visiting service in M+ and how it affects their whole experience.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-8">
+                        Some of the interviewees mentioned that connection is the key that drives people to revisit a museum.
+                    </p>
+                    <blockquote class="border-l-4 border-gray-800 pl-6 text-gray-800 italic font-medium">
+                        "I know M+ is positioning themselves as an international museum with local elements, but from what I see the links between each gallery is weak and the message it provides can be unclear and create confusion to the general public"
+                        <span class="block text-sm text-gray-500 mt-2 not-italic">— Interviewee</span>
+                    </blockquote>
+                </div>
+            </div>
+
+            <!-- Scholars & Head of Visitor Services -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <div class="space-y-12">
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        After the interview, we understand that there should be some introduction or even suggested routes for different types of visitors, as well as how to enrich the visitors during their visit in M+.
+                    </p>
+                    <div>
+                        <h4 class="text-sm font-bold text-gray-400 mb-4 uppercase tracking-widest">Opinions from scholars</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <div class="bg-[#C4DF6A] text-gray-900 p-3 rounded shadow-sm text-xs font-medium">agree the importance of service design</div>
+                            <div class="bg-[#C4DF6A] text-gray-900 p-3 rounded shadow-sm text-xs font-medium">joined the preview night at M+</div>
+                            <div class="bg-[#C4DF6A] text-gray-900 p-3 rounded shadow-sm text-xs font-medium">interested in interactive display which allow visitors to share their ideas</div>
+                            <div class="bg-[#C4DF6A] text-gray-900 p-3 rounded shadow-sm text-xs font-medium">must consider feasibility of technology (holistic approach)</div>
+                            <div class="bg-[#C4DF6A] text-gray-900 p-3 rounded shadow-sm text-xs font-medium">collaborative activity</div>
+                            <div class="bg-[#C4DF6A] text-gray-900 p-3 rounded shadow-sm text-xs font-medium">different museums got its own value propositions</div>
+                            <div class="bg-[#C4DF6A] text-gray-900 p-3 rounded shadow-sm text-xs font-medium">location feature (easily to get lost)</div>
+                            <div class="bg-[#C4DF6A] text-gray-900 p-3 rounded shadow-sm text-xs font-medium">website lack of Hong Kong elements</div>
+                            <div class="bg-[#C4DF6A] text-gray-900 p-3 rounded shadow-sm text-xs font-medium">lack of exhibition information or briefs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold text-mplus mb-6">Interview with the head of visitor services, M+</h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        It is our pleasure to have an interview with Head, Visitor Services, M+, Karman about the current operation of visitor service and gaining insights from the perspective of M+. Through this conversation, we are hoping to fill the gap of what we cannot identify through observations and secondary research, which is the planning and thinking behind the scene.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-8">
+                        The current service design of M+ can be simply divided into three stages: <span class="font-bold text-gray-900">Engagement, Experience, and Enrich</span>.
+                    </p>
+                    
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-24 h-24 shrink-0 bg-black text-white rounded-full flex items-center justify-center font-bold">Engage</div>
+                            <p class="text-gray-700 mt-2">Communication and interaction with the visitors.</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-24 h-24 shrink-0 bg-black text-white rounded-full flex items-center justify-center font-bold">Experience</div>
+                            <p class="text-gray-700 mt-2">All the events they encounter and their emotional change during the whole process.</p>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-24 h-24 shrink-0 bg-black text-white rounded-full flex items-center justify-center font-bold">Enrich</div>
+                            <p class="text-gray-700 mt-2">The takeaways and feeling visitors have after visiting M+, it heavily impacts their willingness to join the membership.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Synthesis (Define the problems) -->
+    <section id="synthesis" class="bg-mplus-light py-24 mb-24 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-mplus mb-16">Define the problems</h2>
+            
+            <!-- Key Insights -->
+            <div class="mb-20 max-w-6xl mx-auto">
+                <h3 class="text-3xl font-bold text-mplus mb-6">Key Insights</h3>
+                <p class="text-gray-700 leading-relaxed text-lg mb-12">
+                    From the interviews, we obtained some important findings which help us identify the pain points and needs of the users.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="text-2xl font-bold text-mplus mb-6">Needs</h4>
+                        <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4 text-base">
+                            <li>Some visitors want to explore the floor by themselves instead of following a structured route because they don't want to be restricted by the route, but some of the visitors prefer having some brief exhibition information before visiting.</li>
+                            <li>People want to enjoy art and museums because they may start to become interested in art, but they may believe that they will need a specific level of understanding to enjoy it.</li>
+                            <li>Scholar wants M+ to include more in the museum because it can increase the engagement with the visitors and encourage them to revisit on a daily basis, but it is hard to implement, and not all the visitors like to join the activities.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="text-2xl font-bold text-mplus mb-6">Drivers</h4>
+                        <p class="text-gray-700 leading-relaxed text-base">
+                            M+ wants to improve the signage and instructions outside the museum because most visitors are confused with the entrances or don't know how to go there, but M+ wants to go overboard and ruin the entire aesthetic.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100">
+                        <h4 class="text-2xl font-bold text-mplus mb-6">Engagement</h4>
+                        <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4 text-base">
+                            <li>M+ wants the visitors to be well-prepared and educated about museum etiquette because it is essential to keep all visitors in a safe environment. Still, most visitors will not look up to the house rules before the visit, or they usually don't understand the rationale behind it.</li>
+                            <li>M+ wants to improve the visiting experience of children and families because they believe that it is crucial to educate the new generation and provide the most human-centric service to them. Still, it is hard to prepare for all the circumstances.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Persona & User Journey Map -->
+            <div class="max-w-7xl mx-auto">
+                <h3 class="text-3xl font-bold text-mplus mb-6">Persona & User Journey Map</h3>
+                <p class="text-gray-700 leading-relaxed text-lg mb-16 max-w-4xl">
+                    We have clearly identified the visitor's behaviors and emotions in our User Journey Map, which is very useful for us to finish the redesign service and also provides us with some opportunities for improvement. In total, there are three stages of the customer journey. At those stages, there are a few common pain points and needs.
+                </p>
+
+                <!-- Persona 1 -->
+                <div class="mb-24">
+                    <h4 class="text-2xl font-bold text-mplus mb-6">Persona 1 - Art enthusiast</h4>
+                    <div class="space-y-6 text-gray-700 leading-relaxed text-lg mb-10 max-w-5xl">
+                        <p>Basically, they will be able to understand the terms before the stage, such as how to book, how to check in and how to get to M+. At the Before stage, visitors will typically look up information on the M plus website, as they will discover all possible information pertaining to the Booking system, Road Map, and to the Gallery themes, as they may not be able to book their selected date, they may also be pointing out that some of the theme features are not readable enough to present their own concepts.</p>
+                        <p>While some visitors are questioning it would be better if could provide directions or a road map for easier arrival, during the check-in phase, QR code is necessary to be shown to the Customer Service, although they don't understand what the purpose behind the belongings storage is. This created a sense of inconvenience.</p>
+                    </div>
+                    <!-- 💡 改為左右並排 Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                        <img src="images/mplus_persona1_profile.png" alt="Persona 1: Renee" class="w-full h-auto shadow-sm rounded-lg border border-gray-100">
+                        <img src="images/mplus_persona1_map.png" alt="Journey Map: Renee" class="w-full h-auto shadow-sm rounded-lg border border-gray-100">
+                    </div>
+                </div>
+
+                <!-- Persona 2 -->
+                <div class="mb-24">
+                    <h4 class="text-2xl font-bold text-mplus mb-6">Persona 2 - Fun-first visitors</h4>
+                    <div class="space-y-6 text-gray-700 leading-relaxed text-lg mb-10 max-w-5xl">
+                        <p>In their visits to the exhibitions, stage actors, experts, and sightseeing visitors are expecting more of an exploration experience than only a visit. They are hoping to engage with the art pieces so they can gain a better understanding of what the exhibits represent. However, neither of these types of visitors are satisfied with the explanations besides the exhibits, which cannot contribute to their gaining a deeper understanding of the arts.</p>
+                        <p>The viewpoint of a fun-first visitors is that they are less knowledgeable than experts about Arts, so they tend to get lost in the galleries, sometimes just wandering around to show their interest. These visitors are usually not pleased with the unpleasant line-up arrangement.</p>
+                    </div>
+                    <!-- 💡 改為左右並排 Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                        <img src="images/mplus_persona2_profile.png" alt="Persona 2: Lucas" class="w-full h-auto shadow-sm rounded-lg border border-gray-100">
+                        <img src="images/mplus_persona2_map.png" alt="Journey Map: Lucas" class="w-full h-auto shadow-sm rounded-lg border border-gray-100">
+                    </div>
+                </div>
+
+                <!-- Persona 3 -->
+                <div>
+                    <h4 class="text-2xl font-bold text-mplus mb-6">Persona 3 - Parents</h4>
+                    <div class="space-y-6 text-gray-700 leading-relaxed text-lg mb-10 max-w-5xl">
+                        <p class="italic font-medium text-gray-800">"I hope my children can be as creative as they wish, knowing I'll support them fully."</p>
+                        <p>Who consider it to be a great place for families to spend quality time at weekends with kids and loved ones. Furthermore, exploring the souvenir shops and cafes is a great experience.</p>
+                    </div>
+                    <!-- 💡 改為左右並排 Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                        <img src="images/mplus_persona3_profile.png" alt="Persona 3: Jonathan" class="w-full h-auto shadow-sm rounded-lg border border-gray-100">
+                        <img src="images/mplus_persona3_map.png" alt="Journey Map: Jonathan" class="w-full h-auto shadow-sm rounded-lg border border-gray-100">
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Section 4: Ideation & Concept Development -->
+    <section id="ideation" class="max-w-6xl mx-auto px-6 space-y-24 pb-24 scroll-mt-24">
+        
+        <h2 class="text-4xl font-bold text-center text-mplus mb-16">Concept development</h2>
+
+        <!-- The potential of M+ Audio Guide -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h3 class="text-3xl font-bold text-mplus mb-6">The potential of M+ Audio Guide</h3>
+                <p class="text-gray-700 leading-relaxed text-lg mb-6">
+                    Considering that M+ provides a "more than a museum" experience, we see great potential for using the M+ Audio Guide as a method for engaging visitors of different types, especially in the onboarding process. We could greatly improve the visitors' experience by adding subtle changes and features.
+                </p>
+            </div>
+            <img src="images/mplus_concept.png" alt="M+ Audio Guide Concept" class="w-full h-auto shadow-sm rounded-lg border border-gray-100">
+        </div>
+
+        <!-- Usability Test -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center flex-row-reverse">
+            <img src="images/mplus_usability.png" alt="Usability Test Environment" class="w-full h-auto shadow-sm rounded-lg border border-gray-100 order-2 md:order-1">
+            <div class="order-1 md:order-2">
+                <h3 class="text-3xl font-bold text-mplus mb-6">Usability Test</h3>
+                <p class="text-gray-700 leading-relaxed text-lg mb-6">
+                    A usability test was conducted primarily for the current version of the Audio Guide for M+. Seven groups of respondents were surveyed about the functionality, concerns, and suggestions.
+                </p>
+                <p class="text-gray-700 leading-relaxed text-lg mb-6">
+                    During the interview, we asked them how they access or know about the Audio Guide and assigned some tasks such as searching certain artworks and exploring the map section. Thus, we have identified the following key insights:
+                </p>
+                <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4 text-lg">
+                    <li>Currently, the web app does not provide visitors with a smart suggestion or small introduction of different galleries because they may have a limited amount of time to visit.</li>
+                    <li>Visitors may prefer to use the web app when they need information during their visit (e.g. the map tool), but the QR code for the audio tool is so tiny and inconspicuous that they don't even notice it.</li>
+                    <li>There are visitors who are interested in the information that the web app provides, but they are used to web apps and find them confusing when they first open them.</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Section 5: Prototype -->
+    <section id="prototype" class="bg-mplus py-20 text-center text-white mb-16 scroll-mt-20">
+        <h2 class="text-4xl md:text-5xl font-bold">Prototype</h2>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-6 space-y-32 pb-32">
+        
+        <!-- Redesign the email -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            <div class="md:sticky md:top-32">
+                <h3 class="text-3xl font-bold text-mplus mb-6">Redesign the email</h3>
+                <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4 text-lg">
+                    <li>Better text hierarchy and having questions for attracting visitors to keep staying on the page and read the information, especially the highlighted messages</li>
+                    <li>Moved the "See voucher" button forward to the part of reservation's details, so that visitors can open the voucher without scrolling through the email while getting in the M+</li>
+                    <li>Emphasize some important tips for visiting and promoting the web app of M+ via email, as email is a good way for visitors to have a general understanding of M+</li>
+                    <li>Icons and images motivate visitors to keep reading</li>
+                    <li>Add the address and the link to "Getting Here" so as to benefit visitors to know how to get to the M+</li>
+                </ul>
+            </div>
+            <div class="space-y-8">
+                <!-- 右側的三張 Email 改版截圖 -->
+                <img src="images/mplus_proto_email1.png" alt="Email Redesign 1" class="w-full h-auto shadow-sm border border-gray-200 rounded-lg">
+                <img src="images/mplus_proto_email2.png" alt="Email Redesign 2" class="w-full h-auto shadow-sm border border-gray-200 rounded-lg">
+                <img src="images/mplus_proto_email3.png" alt="Email Redesign 3" class="w-full h-auto shadow-sm border border-gray-200 rounded-lg">
+            </div>
+        </div>
+
+        <!-- Redesign the Audio Guide -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start flex-row-reverse">
+            <!-- 💡 這裡擴充為 4 張圖片 -->
+            <div class="space-y-8 order-2 md:order-1">
+                <img src="images/mplus_proto_audio1.png" alt="Audio Guide Redesign 1 - Language" class="w-full h-auto shadow-sm border border-gray-200 rounded-lg">
+                <img src="images/mplus_proto_audio2.png" alt="Audio Guide Redesign 2 - Menu" class="w-full h-auto shadow-sm border border-gray-200 rounded-lg">
+                <img src="images/mplus_proto_audio3.png" alt="Audio Guide Redesign 3 - Instructions" class="w-full h-auto shadow-sm border border-gray-200 rounded-lg">
+                <img src="images/mplus_proto_audio4.png" alt="Audio Guide Redesign 4 - Map" class="w-full h-auto shadow-sm border border-gray-200 rounded-lg">
+            </div>
+            
+            <div class="order-1 md:order-2 md:sticky md:top-32">
+                <h3 class="text-3xl font-bold text-mplus mb-6">Redesign the Audio Guide</h3>
+                <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4 text-lg mb-8">
+                    <li>The first page will be a starting page of M+ Audio Guide instead of languages selection, so that visitors would instantly know what the web app is about</li>
+                    <li>"Get Started" Button would be shown in both Chinese and English which makes sure the majority of visitors understand the flow</li>
+                </ul>
+                <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4 text-lg mb-8">
+                    <li>Modified the copywriting of the first guidance to prevent misunderstandings.</li>
+                    <li>Revamped the hierarchy and groupings</li>
+                    <li>Added the exhibition and instructions' parts</li>
+                </ul>
+                <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4 text-lg">
+                    <li>Be accessible for the floor visitors want to know more about, but not just the two floors that have audio guides</li>
+                    <li>The icon of audio guide is put next to the text rather than putting a magnifier on the site view, which is easier to associate with the feature of audio guide</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Section 6: Service Blueprint -->
+    <section id="blueprint" class="bg-mplus-light py-24 mb-24 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-bold text-mplus mb-6">Service Blueprint</h2>
+                <h3 class="text-xl md:text-2xl font-semibold text-gray-700">Booking > Direction > Entrance > Visiting > Leaving</h3>
+            </div>
+
+            <div class="space-y-32 max-w-6xl mx-auto">
+                
+                <!-- Stage 1: Booking (圖左文右) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                    <div class="md:col-span-7">
+                        <img src="images/mplus_sb_booking.png" alt="Service Blueprint: Booking" class="w-full h-auto bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    </div>
+                    <div class="md:col-span-5">
+                        <h4 class="text-3xl font-bold text-mplus mb-6">Booking</h4>
+                        <p class="text-gray-700 leading-relaxed text-lg mb-6">
+                            In our service blueprints, we start from the booking stage, the email and the booking page in Klook will be the primary touchpoint in this stage.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            To create a better engagement with the visitors, we have added a call to action to the web app in the registration email to give a brief understanding to visitors before they are entering the museum. A suggestion route in the web app will also be beneficial information for the visitors.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stage 2: Direction (文左圖右) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center flex-row-reverse">
+                    <div class="md:col-span-7 md:order-2">
+                        <img src="images/mplus_sb_direction.png" alt="Service Blueprint: Direction" class="w-full h-auto bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    </div>
+                    <div class="md:col-span-5 md:order-1">
+                        <h4 class="text-3xl font-bold text-mplus mb-6">Direction</h4>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            Phase 2 is the direction phase. The main touch point will be the transport and the signage along the way to M+, the discussion with HK transport department is needed to ensure there will be sufficient transports and recognisable signage around the area of M+.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stage 3: Entrance (圖左文右) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                    <div class="md:col-span-7">
+                        <img src="images/mplus_sb_entrance.png" alt="Service Blueprint: Entrance" class="w-full h-auto bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    </div>
+                    <div class="md:col-span-5">
+                        <h4 class="text-3xl font-bold text-mplus mb-6">Entrance</h4>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            In the entering phase, Visitors will be queuing to scan registration and Leave home safe QR code. With the time being, we will try to encourage visitors to use the M+ guide web app before they actually enter the gallery, therefore larger notes or QR code can be sticked outside all the entrances.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stage 4: Visiting (文左圖右) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center flex-row-reverse">
+                    <div class="md:col-span-7 md:order-2">
+                        <img src="images/mplus_sb_visiting.png" alt="Service Blueprint: Visiting" class="w-full h-auto bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    </div>
+                    <div class="md:col-span-5 md:order-1">
+                        <h4 class="text-3xl font-bold text-mplus mb-6">Visiting</h4>
+                        <p class="text-gray-700 leading-relaxed text-lg mb-6">
+                            During the visiting phase, it can be separated into five touch points, galleries, workshop area, leisure area in the atrium, roof garden and other facilities (including the M+ shop, cafe, learning hub etc).
+                        </p>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            To prevent chaos and accidents, sufficient staff numbers will be allocated in different locations, the part-time helper will be responsible for maintaining the safety of the environment and the art piece, 1-2 security guard will be allocated on each gate or queue for crowd control, last but not least, 1-2 visitor service staffs will be allocated on each floor, just in case any visitors need enquiry or helps in the gallery.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stage 5: Leaving (圖左文右) -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                    <div class="md:col-span-7">
+                        <img src="images/mplus_sb_leaving.png" alt="Service Blueprint: Leaving" class="w-full h-auto bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    </div>
+                    <div class="md:col-span-5">
+                        <h4 class="text-3xl font-bold text-mplus mb-6">Leaving</h4>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            In the finally leaving phase, the preparation will be similar to direction phase as sufficient transports and signage should be arranged for the leaving visitors, especially during peak hours.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Recommendation -->
+    <section class="max-w-7xl mx-auto px-6 space-y-16 pb-24">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-mplus mb-6">Recommendation</h2>
+            <h3 class="text-xl font-bold text-gray-700">Engage > Experience > Enrich > Web App</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <!-- Engage -->
+            <div>
+                <h4 class="text-2xl font-bold text-mplus mb-6 border-b-2 border-gray-900 pb-2 inline-block">Engage</h4>
+                <p class="text-gray-700 leading-relaxed text-base">
+                    For the sake of keeping consistency in the sense of aesthetics, the designers chose to practice simplicity in the design of the signage. However, visitors tend to ignore the signs in the museum because those signs are difficult to be noticed. It will be a big challenge for designers to find the balance between aesthetics and noticeability through more future testing.
+                </p>
+            </div>
+            
+            <!-- Experience -->
+            <div>
+                <h4 class="text-2xl font-bold text-mplus mb-6 border-b-2 border-gray-900 pb-2 inline-block">Experience</h4>
+                <ul class="list-disc list-outside ml-4 text-gray-700 space-y-3 text-base">
+                    <li>Promote interactive-visiting experiences</li>
+                    <li>Promote the awareness of supplying materials</li>
+                </ul>
+            </div>
+
+            <!-- Enrich -->
+            <div>
+                <h4 class="text-2xl font-bold text-mplus mb-6 border-b-2 border-gray-900 pb-2 inline-block">Enrich</h4>
+                <p class="text-gray-700 leading-relaxed text-base">
+                    Improve museum visitors' experiences and to provide them with an incentive to come back by attracting them to become members, especially to create a sense of belonging. Ideally would have exclusive access to a wide range of privileged content and activities.
+                </p>
+            </div>
+
+            <!-- Web App -->
+            <div>
+                <h4 class="text-2xl font-bold text-mplus mb-6 border-b-2 border-gray-900 pb-2 inline-block">Web App</h4>
+                <ul class="list-disc list-outside ml-4 text-gray-700 space-y-3 text-base">
+                    <li>The Smart Suggestions, Gallery Introductions and 10 Ways to See are for new visitors who want to engage with M+</li>
+                    <li>Features of GPS</li>
+                    <li>Add house rules to the loading page</li>
+                    <li>Promote the web app via different media</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion / Thank You -->
+    <section class="bg-mplus-light py-24 text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-mplus mb-8">Thank you for reading!</h2>
+            <p class="text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                This is an incredible learning experience which had opportunity to interview one of the heads from M+. UX/UI design is always a part of service design. Hope there will be another rare opportunity about service design.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 py-16 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+            <div class="col-span-1 flex flex-col gap-6">
+                <a href="index.html" class="flex items-center gap-4 group hover:opacity-80 transition-opacity w-fit">
+                    <img src="images/self_thumbnail.jpg" alt="Edyth Wong" class="w-16 h-16 rounded-full object-cover shadow-sm">
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-lg group-hover:text-gray-700">Edyth Wong</h4>
+                        <p class="text-sm text-gray-500">User Experience | Service Design</p>
+                    </div>
+                </a>
+                <div class="flex gap-4">
+                    <a href="index.html" class="text-sm font-semibold text-gray-600 hover:text-gray-900 border-b border-transparent hover:border-gray-900 transition-colors pb-1">Works</a>
+                    <a href="about.html" class="text-sm font-semibold text-gray-600 hover:text-gray-900 border-b border-transparent hover:border-gray-900 transition-colors pb-1">About</a>
+                    <a href="CV_Edyth Wong.pdf" target="_blank" class="text-sm font-semibold text-gray-600 hover:text-gray-900 border-b border-transparent hover:border-gray-900 transition-colors pb-1">Resume</a>
+                </div>
+            </div>
+            <div class="col-span-1 md:col-span-2 md:pl-12">
+                <h5 class="text-sm font-semibold text-gray-400 mb-6 uppercase tracking-wider">See next projects</h5>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- 替換為 nHance -->
+                    <a href="nhance.html" class="flex items-center gap-4 bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md transition-shadow group">
+                        <img src="images/proj_nhance.png" alt="nHance" class="w-16 h-16 rounded object-cover border border-gray-100">
+                        <span class="font-semibold text-gray-700 group-hover:text-black">nHance</span>
+                    </a>
+                    <!-- 替換為 Trip.com -->
+                    <a href="trip.html" class="flex items-center gap-4 bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md transition-shadow group">
+                        <img src="images/proj_trip.jpg" alt="Trip.com" class="w-16 h-16 rounded object-cover border border-gray-100">
+                        <span class="font-semibold text-gray-700 group-hover:text-black">Trip.com</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS for Sticky Progress & Image Zoom -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const steps = document.querySelectorAll('.progress-step');
+            const observerOptions = { root: null, rootMargin: '-20% 0px -60% 0px', threshold: 0 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetId = entry.target.getAttribute('id');
+                        steps.forEach(step => {
+                            const circle = step.querySelector('.step-circle');
+                            const text = step.querySelector('.step-text');
+                            if (step.getAttribute('data-target') === targetId) {
+                                circle.classList.remove('bg-white', 'text-gray-600', 'border-gray-400');
+                                circle.classList.add('bg-gray-800', 'text-white', 'border-gray-800');
+                                text.classList.remove('text-gray-500', 'font-medium');
+                                text.classList.add('text-gray-900', 'font-bold');
+                            } else {
+                                circle.classList.add('bg-white', 'text-gray-600', 'border-gray-400');
+                                circle.classList.remove('bg-gray-800', 'text-white', 'border-gray-800');
+                                text.classList.add('text-gray-500', 'font-medium');
+                                text.classList.remove('text-gray-900', 'font-bold');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            sections.forEach(section => { observer.observe(section); });
+        });
+    </script>
+</body>
+</html>

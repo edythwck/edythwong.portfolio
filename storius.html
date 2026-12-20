@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storius Project | Edyth Wong</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+        /* Storius 品牌主色設定 (Turquoise/Teal) */
+        .text-storius { color: #00C2B2; } 
+        .bg-storius { background-color: #00C2B2; }
+        .bg-storius-light { background-color: #E6F9F7; }
+        .border-storius { border-color: #00C2B2; }
+        
+        /* 進度條橫線 */
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e5e7eb;
+            z-index: -1;
+            transform: translateY(-50%);
+        }
+
+        /* 隱藏滾動條 */
+        .hide-scroll-bar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hide-scroll-bar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <nav class="bg-gray-900 text-white px-8 py-6 flex justify-between items-center shadow-md relative z-20">
+        <a href="index.html" class="text-base font-semibold hover:text-gray-300 transition flex items-center gap-2">
+            &larr; Back to Home
+        </a>
+    </nav>
+
+    <!-- Hero Image -->
+    <header class="w-full bg-gray-50 flex items-center justify-center">
+        <!-- 💡 請確保有 storius_hero.jpg 這個 Banner 圖片 -->
+        <img src="images/storius_hero.jpg" alt="Storius Banner" class="w-full h-auto block max-h-[70vh] object-cover object-center">
+    </header>
+
+    <!-- 專案基本資訊 -->
+    <section class="max-w-6xl mx-auto px-6 pt-16 pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-left border-b border-gray-200 pb-12">
+            <div>
+                <h4 class="text-lg font-bold text-storius mb-4">Duration</h4>
+                <p class="text-gray-600 text-sm">1 Month</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-storius mb-4">My Role</h4>
+                <p class="text-gray-600 text-sm">UX Designer</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-storius mb-4">Team</h4>
+                <ul class="text-gray-600 text-sm space-y-1">
+                    <li>1 UX Designer (Me)</li>
+                    <li>1 Product Manager</li>
+                    <li>2 Developers</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-storius mb-4">Focus</h4>
+                <ul class="text-gray-600 text-sm space-y-1 list-disc list-inside">
+                    <li>End-to-End UX Design</li>
+                    <li>Feature Enhancement</li>
+                    <li>User Flow Optimization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 黏性進度條 (Sticky Progress Bar) -->
+    <div id="sticky-progress" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md py-4 hidden md:block transition-all duration-300 w-full mb-12 shadow-sm border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-6 relative flex items-center justify-between">
+            <div class="absolute left-[5%] right-[5%] top-[35%] h-[2px] bg-gray-200 z-0"></div>
+
+            <a href="#overview" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="overview">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-800 bg-gray-800 text-white flex items-center justify-center text-lg font-bold transition-colors duration-300">1</div>
+                <span class="step-text text-sm font-bold text-gray-900 transition-colors duration-300">Overview</span>
+            </a>
+            <a href="#research" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="research">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">2</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Research</span>
+            </a>
+            <a href="#define" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="define">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">3</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Define</span>
+            </a>
+            <a href="#ideation" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="ideation">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">4</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Ideation</span>
+            </a>
+            <a href="#prototype" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="prototype">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">5</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Prototype</span>
+            </a>
+            <a href="#impact" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="impact">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">6</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Impact</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Section 1: Overview -->
+    <section id="overview" class="mb-24 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-storius mb-16">Background & Challenge</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start mb-16">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">About Storius</h3>
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        <span class="font-bold text-gray-900">Storius</span> is a location-based audio discovery app designed for both tourists and locals. Instead of just highlighting classic tourist spots, it maps out hidden gems, nostalgic locations, and culturally rich areas. 
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        Users tap on map locations to unlock authentic, locally-sourced audio stories, creating a highly immersive experience as they explore the physical world.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">The Business Goal</h3>
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        The company decided to launch a new <span class="font-semibold text-storius">"Guided Tour"</span> business model. Unlike traditional tours, these would be self-guided through the app, requiring users to follow a specific route while listening to sequential audio stories.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        Our goal was to enhance the app's UX to ensure smooth navigation during these tours, ultimately increasing tour participation rates, user retention, and overall customer satisfaction.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Original UI / Problem -->
+            <div class="bg-gray-50 p-8 md:p-12 rounded-2xl border border-gray-100 mt-12 text-center">
+                <h3 class="text-2xl font-bold text-storius mb-6">The Core Problem</h3>
+                <p class="text-gray-700 leading-relaxed text-lg max-w-4xl mx-auto mb-10">
+                    The existing app was built for standalone point exploration. During our initial trial runs, stakeholders realized the basic functionality couldn't seamlessly support a sequential guided tour. Users were struggling with the interface, breaking their immersion.
+                </p>
+                <img src="images/storius_original_ui.jpg" alt="Original Storius UI" class="w-full h-auto shadow-sm rounded-lg border border-gray-200">
+                <p class="text-sm text-gray-500 mt-4">Original Version of the Storius App</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Research -->
+    <section id="research" class="bg-storius-light py-24 mb-24 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-storius mb-16">Research Methodology</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Method 1 -->
+                <div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="w-16 h-16 bg-teal-100 text-storius rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Behavioral Observation (Shadowing)</h3>
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        I shadowed tourists participating in the trial tours, closely observing their physical and digital interactions. I tracked moments of hesitation, unexpected stops, and verbal frustrations to uncover hidden usability frictions in real-time.
+                    </p>
+                </div>
+                
+                <!-- Method 2 -->
+                <div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="w-16 h-16 bg-teal-100 text-storius rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Focus Group</h3>
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        Immediately after the tour completion, I facilitated a focus group with <span class="font-semibold">8 participants</span>. We discussed their end-to-end experience, expectations versus reality, and specific pain points encountered while navigating the route.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Define -->
+    <section id="define" class="max-w-6xl mx-auto px-6 space-y-24 mb-24 scroll-mt-24">
+        
+        <div>
+            <h2 class="text-4xl font-bold text-center text-storius mb-16">Synthesizing the Pain Points</h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-5 flex flex-col pr-0 md:pr-8 space-y-6">
+                    <p class="text-gray-700 leading-relaxed text-lg">
+                        Through our affinity mapping, a clear pattern emerged. Users were experiencing high cognitive load because the app demanded too much visual attention.
+                    </p>
+                    <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4 text-lg">
+                        <li><span class="font-bold text-gray-900">Navigation Issues:</span> Users didn't know which direction to walk, spending excessive time decoding the map.</li>
+                        <li><span class="font-bold text-gray-900">Mismatched Expectations:</span> Unpredictable next actions and confusing screen transitions disrupted the flow.</li>
+                        <li><span class="font-bold text-gray-900">High Interaction Cost:</span> Navigating the complex interface heavily reduced their ability to simply look up and enjoy the physical scenery.</li>
+                    </ul>
+                </div>
+                <div class="md:col-span-7">
+                    <img src="images/storius_affinity.png" alt="Affinity Map" class="w-full h-auto shadow-sm rounded-lg border border-gray-100">
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-900 rounded-3xl p-10 md:p-16 text-center text-white relative overflow-hidden">
+            <div class="relative z-10 max-w-4xl mx-auto space-y-12">
+                <div>
+                    <h4 class="text-storius font-bold tracking-widest uppercase mb-4 text-sm">Point of View</h4>
+                    <p class="text-2xl md:text-3xl font-medium leading-relaxed">
+                        "Users need a <span class="text-storius">zero-friction way</span> to operate the audio player, because navigating complex app interfaces breaks the deep immersion they seek in the story."
+                    </p>
+                </div>
+                <div class="w-24 h-px bg-gray-700 mx-auto"></div>
+                <div>
+                    <h4 class="text-storius font-bold tracking-widest uppercase mb-4 text-sm">How Might We</h4>
+                    <p class="text-2xl md:text-3xl font-medium leading-relaxed">
+                        "How might we make the app's presence almost <span class="text-storius">'invisible'</span> during the tour, so users can effortlessly stay immersed in the audio story?"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Ideation -->
+    <section id="ideation" class="bg-gray-50 py-24 mb-24 scroll-mt-20 border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-storius mb-16">Ideation & Solution Design</h2>
+            
+            <div class="space-y-24">
+                
+                <!-- User Flow -->
+                <div class="text-center">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-6">Restructuring the User Flow</h3>
+                    <p class="text-gray-700 leading-relaxed text-lg max-w-4xl mx-auto mb-10">
+                        To solve the friction, we established a completely new customer journey from the Home Page. We designed a clear flow for users interested in joining a tour. Once a tour is activated, the app smoothly transitions into a guided mode, triggering route lines, specific site pins, and audio introductions automatically.
+                    </p>
+                    <img src="images/storius_flow.png" alt="New Tour User Flow" class="w-full h-auto shadow-sm rounded-xl border border-gray-200">
+                </div>
+
+                <!-- Design System & Components -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center flex-row-reverse">
+                    <img src="images/storius_design_system.png" alt="UI Components and Design System" class="w-full h-auto shadow-sm rounded-xl border border-gray-200 order-2 md:order-1">
+                    <div class="order-1 md:order-2 space-y-6">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-4">New UI Components</h3>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            To complement the new tour flow, we overhauled the UI components and updated the design system. 
+                        </p>
+                        <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4 text-lg">
+                            <li><span class="font-bold text-gray-900">The Miniplayer:</span> The most critical addition. A sticky miniplayer that allows users to play, pause, or skip stories without leaving the map view.</li>
+                            <li><span class="font-bold text-gray-900">Clear Wayfinding:</span> Differentiated pins for starting points, end points, and current locations, coupled with a prominent compass.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Prototype -->
+    <section id="prototype" class="max-w-7xl mx-auto px-6 space-y-16 mb-24 scroll-mt-24">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-storius mb-6">High-Fidelity Prototype</h2>
+            <p class="text-gray-700 leading-relaxed text-lg max-w-4xl mx-auto">
+                The final design brings the "invisible app" concept to life. By keeping the user anchored to the map with the Miniplayer handling audio controls, users can walk, listen, and navigate simultaneously without diving into nested menus.
+            </p>
+        </div>
+        
+        <div class="flex justify-center">
+            <img src="images/storius_hifi.png" alt="High Fidelity UI Design" class="w-full h-auto shadow-md rounded-xl border border-gray-200">
+        </div>
+    </section>
+
+    <!-- Section 6: Impact -->
+    <section id="impact" class="bg-storius-light py-24 mb-12 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-storius mb-16">Impact & Takeaways</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch mb-16">
+                <div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-5xl font-extrabold text-storius mb-4">+38</h3>
+                    <p class="text-xl font-bold text-gray-900 mb-2">NPS Points Increase</p>
+                    <p class="text-gray-600">The Tour feature's NPS rose from 12 to 50.</p>
+                </div>
+                <div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-5xl font-extrabold text-storius mb-4">+45%</h3>
+                    <p class="text-xl font-bold text-gray-900 mb-2">App UX Satisfaction</p>
+                    <p class="text-gray-600">Significant reduction in navigation-related friction.</p>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-white p-10 md:p-12 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Conclusion</h3>
+                <p class="text-gray-700 leading-relaxed text-lg mb-6">
+                    This project was a highly fulfilling end-to-end UX design experience. It allowed me to manage the complete lifecycle: from directly observing user pain points in the field, synthesizing those needs, to actively collaborating with developers during the handoff phase to ensure the high-fidelity design elements were achieved.
+                </p>
+                <p class="text-gray-700 leading-relaxed text-lg">
+                    Ultimately, by shifting the design focus from "app engagement" to "real-world immersion," we successfully delivered a frictionless experience that empowered tourists to enjoy the physical beauty of their surroundings.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 py-16 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+            <div class="col-span-1 flex flex-col gap-6">
+                <a href="index.html" class="flex items-center gap-4 group hover:opacity-80 transition-opacity w-fit">
+                    <img src="images/self_thumbnail.jpg" alt="Edyth Wong" class="w-16 h-16 rounded-full object-cover shadow-sm">
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-lg group-hover:text-gray-700">Edyth Wong</h4>
+                        <p class="text-sm text-gray-500">User Experience | Service Design</p>
+                    </div>
+                </a>
+                <div class="flex gap-4">
+                    <a href="index.html" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1">Works</a>
+                    <a href="about.html" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1">About</a>
+                    <a href="CV_Edyth Wong.pdf" target="_blank" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1">Resume</a>
+                </div>
+            </div>
+            <div class="col-span-1 md:col-span-2 md:pl-12">
+                <h5 class="text-sm font-semibold text-gray-400 mb-6 uppercase tracking-wider">See next projects</h5>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <a href="nhance.html" class="flex items-center gap-4 bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md transition-shadow group">
+                        <img src="images/proj_nhance.png" alt="nHance" class="w-16 h-16 rounded object-cover border border-gray-100">
+                        <span class="font-semibold text-gray-700 group-hover:text-black">nHance</span>
+                    </a>
+                    <a href="trip.html" class="flex items-center gap-4 bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md transition-shadow group">
+                        <img src="images/proj_trip.jpg" alt="Trip.com" class="w-16 h-16 rounded object-cover border border-gray-100">
+                        <span class="font-semibold text-gray-700 group-hover:text-black">Trip.com</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS for Sticky Progress & Image Zoom -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const steps = document.querySelectorAll('.progress-step');
+            const observerOptions = { root: null, rootMargin: '-20% 0px -60% 0px', threshold: 0 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetId = entry.target.getAttribute('id');
+                        steps.forEach(step => {
+                            const circle = step.querySelector('.step-circle');
+                            const text = step.querySelector('.step-text');
+                            if (step.getAttribute('data-target') === targetId) {
+                                circle.classList.remove('bg-white', 'text-gray-600', 'border-gray-400');
+                                circle.classList.add('bg-storius', 'text-white', 'border-storius');
+                                text.classList.remove('text-gray-500', 'font-medium');
+                                text.classList.add('text-gray-900', 'font-bold');
+                            } else {
+                                circle.classList.add('bg-white', 'text-gray-600', 'border-gray-400');
+                                circle.classList.remove('bg-storius', 'text-white', 'border-storius');
+                                text.classList.add('text-gray-500', 'font-medium');
+                                text.classList.remove('text-gray-900', 'font-bold');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            sections.forEach(section => { observer.observe(section); });
+        });
+    </script>
+    
+    <!-- Image Zoom Modal (consistent with your other pages) -->
+    <div id="globalImageModal" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center backdrop-blur-sm cursor-zoom-out">
+        <button id="closeGlobalModal" class="absolute top-6 right-8 text-white text-5xl font-light hover:text-gray-300 transition-colors">&times;</button>
+        <img id="globalModalImg" class="max-w-[92vw] max-h-[88vh] object-contain rounded-lg p-2 transition-transform duration-300" src="" alt="Enlarged View">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('globalImageModal');
+            const modalImg = document.getElementById('globalModalImg');
+            const closeBtn = document.getElementById('closeGlobalModal');
+            const allImages = document.querySelectorAll('img');
+
+            allImages.forEach(img => {
+                if (img.closest('footer') || img.closest('nav') || img.classList.contains('w-16') || img.classList.contains('w-12')) {
+                    return; 
+                }
+                img.classList.add('cursor-zoom-in', 'hover:opacity-95', 'transition-all', 'duration-200');
+                img.addEventListener('click', () => {
+                    modalImg.src = img.src;
+                    modalImg.alt = img.alt;
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const hideModal = () => {
+                modal.classList.add('hidden');
+                modalImg.src = '';
+                document.body.style.overflow = '';
+            };
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal || e.target === closeBtn || e.target === modalImg) {
+                    hideModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    hideModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip.com AI Ecosystem | Edyth Wong</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+        /* Trip.com 品牌主色設定 (Trip Blue) */
+        .text-trip { color: #2577e3; } 
+        .bg-trip { background-color: #2577e3; }
+        .bg-trip-light { background-color: #f0f6ff; }
+        .border-trip { border-color: #2577e3; }
+        
+        .hide-scroll-bar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hide-scroll-bar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <nav class="bg-gray-900 text-white px-8 py-6 flex justify-between items-center shadow-md relative z-20">
+        <a href="index.html" class="text-base font-semibold hover:text-gray-300 transition flex items-center gap-2">
+            &larr; Back to Home
+        </a>
+    </nav>
+
+    <!-- Hero Image for Ecosystem -->
+    <header class="w-full bg-gray-100 flex flex-col items-center justify-center py-24 px-6 border-b border-gray-200">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Trip.com AI-Driven CX Ecosystem</h1>
+            <p class="text-xl text-gray-600 leading-relaxed">
+                Transforming Frontline AI Agents & Building a 0-to-1 Internal VoC Intelligence Platform.
+            </p>
+        </div>
+    </header>
+
+    <!-- 專案基本資訊 -->
+    <section class="max-w-6xl mx-auto px-6 pt-16 pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-left border-b border-gray-200 pb-12">
+            <div>
+                <h4 class="text-lg font-bold text-trip mb-4">Duration</h4>
+                <p class="text-gray-600 text-sm">5 Months</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-trip mb-4">My Role</h4>
+                <p class="text-gray-600 text-sm font-semibold mb-2">Product UX & Research Specialist</p>
+                <p class="text-gray-500 text-xs leading-relaxed">Generative Research, Requirements Definition, Wireframing, User Flow, UAT.</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-trip mb-4">Team</h4>
+                <ul class="text-gray-600 text-sm space-y-1">
+                    <li>1 UX Specialist (Me)</li>
+                    <li>BI (Business Intelligence) Team</li>
+                    <li>Product & CS Teams</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold text-trip mb-4">Focus</h4>
+                <ul class="text-gray-600 text-sm space-y-1 list-disc list-inside">
+                    <li>Conversational UI (CUI)</li>
+                    <li>B2E / Enterprise Tool Design</li>
+                    <li>VoC Data Strategy</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 黏性進度條 (Sticky Progress Bar) -->
+    <div id="sticky-progress" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md py-4 hidden md:block transition-all duration-300 w-full mb-12 shadow-sm border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-6 relative flex items-center justify-between">
+            <div class="absolute left-[5%] right-[5%] top-[35%] h-[2px] bg-gray-200 z-0"></div>
+
+            <a href="#challenge" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="challenge">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-800 bg-gray-800 text-white flex items-center justify-center text-lg font-bold transition-colors duration-300">1</div>
+                <span class="step-text text-sm font-bold text-gray-900 transition-colors duration-300">The Challenge</span>
+            </a>
+            <a href="#tripgenie" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="tripgenie">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">2</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">TripGenie (External)</span>
+            </a>
+            <a href="#internaltool" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="internaltool">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">3</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">VoC Tool (Internal)</span>
+            </a>
+            <a href="#impact" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="impact">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">4</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Impact</span>
+            </a>
+            <a href="#takeaways" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="takeaways">
+                <div class="step-circle w-12 h-12 rounded-full border-2 border-gray-400 bg-white text-gray-600 flex items-center justify-center text-lg font-bold transition-colors duration-300">5</div>
+                <span class="step-text text-sm font-medium text-gray-500 transition-colors duration-300">Takeaways</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Section 1: The Challenge -->
+    <section id="challenge" class="mb-24 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-trip mb-16">A Two-Sided CX Challenge</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- External Pain Points -->
+                <div class="bg-gray-50 p-10 rounded-2xl border border-gray-100">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-trip text-white flex items-center justify-center text-sm">1</span>
+                        External: TripGenie AI Agent
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Through 12 in-depth user interviews and usability tests, I identified two critical friction points for Hong Kong users using our AI assistant:
+                    </p>
+                    <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4">
+                        <li><span class="font-bold text-gray-900">Cantonese NLP Failures:</span> The initial voice model failed to accurately recognize specific Cantonese colloquialisms (e.g., "啲", "喺"), leading to severe semantic misinterpretations.</li>
+                        <li><span class="font-bold text-gray-900">Dead-End Text Responses:</span> Responses were purely text-based. Users could ask for hotel recommendations, but the AI lacked actionable UI components (e.g., direct booking links, "add to favorites" buttons) to seamlessly bridge the gap to conversion.</li>
+                    </ul>
+                </div>
+                
+                <!-- Internal Pain Points -->
+                <div class="bg-gray-50 p-10 rounded-2xl border border-gray-100">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-trip text-white flex items-center justify-center text-sm">2</span>
+                        Internal: VoC Intelligence
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        With over 10,000+ daily contact records, the Product, CS, and operations teams were drowning in data.
+                    </p>
+                    <ul class="list-disc list-outside ml-5 text-gray-700 space-y-4">
+                        <li><span class="font-bold text-gray-900">High-Level Blind Spots:</span> Existing dashboards only categorized complaints and CPO (Cost Per Order) into broad, generic categories.</li>
+                        <li><span class="font-bold text-gray-900">Missing Niche Issues:</span> Teams couldn't track specific, high-impact anomalies like "Concert Ticket" complaints or "Campaign Coupon" errors. Manual analysis was impossible, leaving the team reacting to issues rather than proactively preventing them.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: The AI Ecosystem Diagram -->
+    <section id="ecosystem" class="mb-24 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-trip mb-6">The AI-Driven CX Ecosystem</h2>
+                <p class="text-gray-700 text-lg max-w-4xl mx-auto">
+                    Instead of treating the AI chatbot and the internal dashboard as separate projects, I designed a holistic ecosystem. User interactions feed into our data pipeline, generating insights that empower our teams to continuously optimize the product.
+                </p>
+            </div>
+            
+            <!-- 💡 Figma 圖表 1: trip_ecosystem.png -->
+            <div class="flex justify-center w-full">
+                <img src="images/trip_ecosystem.png" alt="Trip.com AI Ecosystem Diagram" class="w-full max-w-5xl h-auto rounded-lg">
+            </div>
+        </div>
+    </section>
+
+<!-- NDA 密碼鎖介面 -->
+    <div id="lock-overlay" class="max-w-6xl mx-auto px-6 py-24 mb-24 text-center">
+        <div class="bg-gray-50 p-10 md:p-14 rounded-2xl border border-gray-200 shadow-sm max-w-2xl mx-auto">
+            <svg class="w-16 h-16 text-gray-400 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+            <h3 class="text-3xl font-bold text-gray-900 mb-4">Confidential Content</h3>
+            <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                The deep-dive solutions, detailed dashboards, and business impact metrics are protected under NDA. Please enter the password to unlock this section.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+                <input type="password" id="nda-password" class="flex-1 px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-trip focus:ring-2 focus:ring-blue-100 transition-all text-center sm:text-left" placeholder="Enter password">
+                <button onclick="unlockContent()" class="bg-trip text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-sm">
+                    Unlock
+                </button>
+            </div>
+            <p id="error-msg" class="text-red-500 text-sm mt-4 font-medium hidden">Incorrect password. Please try again or contact me for access.</p>
+        </div>
+    </div>
+
+    <!-- 🔒 隱藏的內容區塊開始 (預設為 hidden) -->
+    <div id="secure-content" class="hidden">
+
+
+    <!-- Section 2: TripGenie Optimization -->
+    <section id="tripgenie" class="bg-trip-light py-24 mb-24 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-trip mb-16">Solution 1: Localizing the TripGenie Experience</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-5 space-y-8">
+                    <div>
+                        <h4 class="text-2xl font-bold text-gray-900 mb-4">Evaluation Sets & NLP Fine-Tuning</h4>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            I collaborated closely with the Data team, manually analyzing <span class="font-semibold text-trip">1,000 conversation samples</span>. I documented specific phonetic and contextual errors in Cantonese recognition, providing a robust evaluation set to train the NLP model.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-bold text-gray-900 mb-4">Actionable Conversational UI (CUI)</h4>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            To bridge the gap between "chat" and "action," I mapped out top user prompts (e.g., hotel reviews, price comparisons). I redesigned the AI's output logic to provide <span class="font-semibold text-trip">Rich UI Cards</span>—including direct booking links and personalized account integrations—transforming the AI from a simple chatbot into a powerful conversion tool.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-7">
+                    <div class="w-full flex flex-col items-center">
+                        <img src="images/trip_cui.png" alt="TripGenie Conversational UI Optimization" class="w-full h-auto rounded-lg shadow-sm border border-gray-200">
+                        <p class="text-sm text-gray-500 mt-4 text-center">Implementing Actionable UI Cards within TripGenie</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Internal VoC Tool -->
+    <section id="internaltool" class="max-w-6xl mx-auto px-6 space-y-16 mb-24 scroll-mt-24">
+        <div class="text-center max-w-4xl mx-auto mb-16">
+            <h2 class="text-4xl font-bold text-trip mb-6">Solution 2: Building the VoC AI Dashboard (0-to-1)</h2>
+            <p class="text-gray-700 leading-relaxed text-lg">
+                After conducting internal cross-functional focus groups (Product, CS, BA teams), I defined the requirements and designed a brand new internal intelligence tool to turn unstructured feedback into actionable data.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center flex-row-reverse">
+            
+            <div class="md:col-span-6 space-y-10 order-2 md:order-1">
+                <div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-trip" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        Advanced Boolean Search & Context Prompting
+                    </h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Users can input multiple keywords with AND/OR logic. More importantly, I introduced a "Description" field, allowing staff to provide context to the AI (e.g., "Find issues related to the Summer Campaign coupon not applying"), drastically improving the AI's clustering accuracy.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-trip" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                        Multi-Dimensional Filtering
+                    </h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Cross-filtering capabilities by data source (e.g., Phone Contacts, App Feedback) mapped directly against core business metrics like CPO and NPS.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-trip" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+                        AI Clustering & Trend Analytics
+                    </h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        The AI automatically categorizes unstructured data by severity, presenting trend changes (MoM, QoQ, YoY) to help teams instantly identify escalating operational crises.
+                    </p>
+                </div>
+            </div>
+
+            <div class="md:col-span-6 order-1 md:order-2">
+                <div class="w-full flex flex-col items-center">
+                    <img src="images/trip_internal_dashboard.png" alt="Internal VoC Dashboard High-Fidelity Design" class="w-full h-auto rounded-lg shadow-md border border-gray-200">
+                    <p class="text-sm text-gray-500 mt-4 text-center">High-Fidelity Interface of the Internal VoC Dashboard</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 4: Business Impact -->
+    <section id="impact" class="bg-gray-900 text-white py-24 mb-24 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">Business Impact</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 text-center">
+                    <h3 class="text-5xl font-extrabold text-blue-400 mb-4">+43%</h3>
+                    <p class="text-lg font-bold mb-2">Cantonese Recognition</p>
+                    <p class="text-gray-400 text-sm">Improvement in semantic accuracy for TripGenie.</p>
+                </div>
+                
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 text-center">
+                    <h3 class="text-5xl font-extrabold text-blue-400 mb-4">+35</h3>
+                    <p class="text-lg font-bold mb-2">NPS Points</p>
+                    <p class="text-gray-400 text-sm">Increase in TripGenie user satisfaction.</p>
+                </div>
+
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 text-center">
+                    <h3 class="text-5xl font-extrabold text-teal-400 mb-4">-70%</h3>
+                    <p class="text-lg font-bold mb-2">Issue Discovery Time</p>
+                    <p class="text-gray-400 text-sm">Saved for internal teams processing VoC data.</p>
+                </div>
+
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 text-center">
+                    <h3 class="text-5xl font-extrabold text-teal-400 mb-4">-20%</h3>
+                    <p class="text-lg font-bold mb-2">Campaign CPO</p>
+                    <p class="text-gray-400 text-sm">Cost Per Order reduction by resolving coupon anomalies identified via the new tool.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Takeaways & Future Thoughts -->
+    <section id="takeaways" class="max-w-4xl mx-auto px-6 mb-32 scroll-mt-24">
+        <h2 class="text-4xl font-bold text-center text-trip mb-12">Takeaways & The Future of CUI</h2>
+        
+        <div class="bg-gray-50 p-10 md:p-14 rounded-3xl border border-gray-100">
+            <p class="text-gray-700 leading-loose text-lg mb-8">
+                Working on this dual-sided AI ecosystem taught me that AI is an inevitable and transformative tool. However, its true value is only unlocked when we design accessible, human-centric ways to interact with it—whether for a traveler modifying a booking or a Data Analyst sifting through 10,000 complaints.
+            </p>
+            <p class="text-gray-700 leading-loose text-lg mb-8">
+                This project sparked a deep realization about the future of digital design. <span class="font-bold text-gray-900">Are we moving toward a "No-UI" paradigm?</span> 
+            </p>
+            <blockquote class="border-l-4 border-trip pl-6 text-xl text-gray-800 italic font-medium my-8">
+                "Will there come a day when we no longer need complex, visually lavish interfaces, but rather a minimalist chatbox powered by hyper-accurate, context-aware AI that resolves a user's core intent instantly?"
+            </blockquote>
+            <p class="text-gray-700 leading-loose text-lg">
+                As UX professionals, our role is shifting from simply designing screens to designing conversations, logic, and intelligence ecosystems.
+            </p>
+        </div>
+    </section>
+
+</div> 
+    <!-- 🔒 隱藏的內容區塊結束 -->
+
+    <!-- JS for NDA Password Unlock -->
+    <script>
+        function unlockContent() {
+            const passInput = document.getElementById("nda-password").value;
+            // 💡 在這裡設定你的密碼！目前我設為 "trip2026"
+            if(passInput === "trip2026") { 
+                document.getElementById("lock-overlay").style.display = "none";
+                const secureContent = document.getElementById("secure-content");
+                secureContent.classList.remove("hidden");
+                // 加入淡入動畫效果
+                secureContent.style.opacity = 0;
+                setTimeout(() => {
+                    secureContent.style.transition = "opacity 0.8s ease-in";
+                    secureContent.style.opacity = 1;
+                }, 50);
+            } else {
+                document.getElementById("error-msg").classList.remove("hidden");
+            }
+        }
+        
+        // 允許按 Enter 鍵解鎖
+        document.getElementById("nda-password").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                unlockContent();
+            }
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 py-16 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+            <div class="col-span-1 flex flex-col gap-6">
+                <a href="index.html" class="flex items-center gap-4 group hover:opacity-80 transition-opacity w-fit">
+                    <img src="images/self_thumbnail.jpg" alt="Edyth Wong" class="w-16 h-16 rounded-full object-cover shadow-sm">
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-lg group-hover:text-gray-700">Edyth Wong</h4>
+                        <p class="text-sm text-gray-500">User Experience | Service Design</p>
+                    </div>
+                </a>
+                <div class="flex gap-4">
+                    <a href="index.html" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1">Works</a>
+                    <a href="about.html" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1">About</a>
+                    <a href="CV_Edyth Wong.pdf" target="_blank" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1">Resume</a>
+                </div>
+            </div>
+            <div class="col-span-1 md:col-span-2 md:pl-12">
+                <h5 class="text-sm font-semibold text-gray-400 mb-6 uppercase tracking-wider">See next projects</h5>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <a href="storius.html" class="flex items-center gap-4 bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md transition-shadow group">
+                        <img src="images/proj_storius.jpg" alt="Storius" class="w-16 h-16 rounded object-cover border border-gray-100">
+                        <span class="font-semibold text-gray-700 group-hover:text-black">Storius</span>
+                    </a>
+                    <a href="nhance.html" class="flex items-center gap-4 bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md transition-shadow group">
+                        <img src="images/proj_nhance.png" alt="nHance" class="w-16 h-16 rounded object-cover border border-gray-100">
+                        <span class="font-semibold text-gray-700 group-hover:text-black">nHance</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS for Sticky Progress & Image Zoom -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const steps = document.querySelectorAll('.progress-step');
+            const observerOptions = { root: null, rootMargin: '-20% 0px -60% 0px', threshold: 0 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetId = entry.target.getAttribute('id');
+                        steps.forEach(step => {
+                            const circle = step.querySelector('.step-circle');
+                            const text = step.querySelector('.step-text');
+                            if (step.getAttribute('data-target') === targetId) {
+                                circle.classList.remove('bg-white', 'text-gray-600', 'border-gray-400');
+                                circle.classList.add('bg-trip', 'text-white', 'border-trip');
+                                text.classList.remove('text-gray-500', 'font-medium');
+                                text.classList.add('text-gray-900', 'font-bold');
+                            } else {
+                                circle.classList.add('bg-white', 'text-gray-600', 'border-gray-400');
+                                circle.classList.remove('bg-trip', 'text-white', 'border-trip');
+                                text.classList.add('text-gray-500', 'font-medium');
+                                text.classList.remove('text-gray-900', 'font-bold');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            sections.forEach(section => { observer.observe(section); });
+        });
+    </script>
+    
+    <!-- Image Zoom Modal -->
+    <div id="globalImageModal" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center backdrop-blur-sm cursor-zoom-out">
+        <button id="closeGlobalModal" class="absolute top-6 right-8 text-white text-5xl font-light hover:text-gray-300 transition-colors">&times;</button>
+        <img id="globalModalImg" class="max-w-[92vw] max-h-[88vh] object-contain rounded-lg p-2 transition-transform duration-300" src="" alt="Enlarged View">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('globalImageModal');
+            const modalImg = document.getElementById('globalModalImg');
+            const closeBtn = document.getElementById('closeGlobalModal');
+            const allImages = document.querySelectorAll('img');
+
+            allImages.forEach(img => {
+                if (img.closest('footer') || img.closest('nav') || img.classList.contains('w-16') || img.classList.contains('w-12')) {
+                    return; 
+                }
+                img.classList.add('cursor-zoom-in', 'hover:opacity-95', 'transition-all', 'duration-200');
+                img.addEventListener('click', () => {
+                    modalImg.src = img.src;
+                    modalImg.alt = img.alt;
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const hideModal = () => {
+                modal.classList.add('hidden');
+                modalImg.src = '';
+                document.body.style.overflow = '';
+            };
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal || e.target === closeBtn || e.target === modalImg) {
+                    hideModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    hideModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
