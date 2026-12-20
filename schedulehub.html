@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScheduleHub | 0-to-1 Local-First Productivity PWA | Edyth Wong</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+        /* ScheduleHub 品牌主色設定 (Slate / Indigo) */
+        .text-sh { color: #4F46E5; }
+        .bg-sh { background-color: #4F46E5; }
+        .bg-sh-light { background-color: #F5F7FF; }
+        .border-sh { border-color: #4F46E5; }
+        .tabular { font-variant-numeric: tabular-nums; }
+        .hide-scroll-bar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hide-scroll-bar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Top Navigation -->
+    <nav class="bg-slate-950 text-white px-6 md:px-10 py-5 flex justify-between items-center border-b border-white/10 relative z-20">
+        <a href="index.html" class="text-sm md:text-base font-semibold text-slate-200 hover:text-white transition flex items-center gap-2">
+            &larr; Back to Home
+        </a>
+        <a href="https://schedulehub-rosy.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-sh hover:bg-indigo-500 text-white text-xs md:text-sm font-semibold px-4 py-2 rounded-full transition-colors shadow-sm">
+            Launch Live App
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+        </a>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="w-full bg-slate-950 text-white pt-16 pb-20 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(79,70,229,0.22),_transparent_58%)] pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-indigo-300 bg-indigo-500/15 border border-indigo-400/30 px-3.5 py-1.5 rounded-full mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                0 &rarr; 1 Solo Product &bull; Live Local-First PWA
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6">ScheduleHub</h1>
+            <p class="text-lg md:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10">
+                A Local-First Productivity &amp; PKM Ecosystem bridging long-term life goals, daily execution, habit tracking, and rich notes in one sub-16ms workspace.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-14">
+                <a href="https://schedulehub-rosy.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-sh hover:bg-indigo-500 text-white font-semibold px-7 py-3.5 rounded-xl transition-colors shadow-lg shadow-indigo-950/50 w-full sm:w-auto">
+                    Launch Live App
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <a href="#dogfooding" class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-semibold px-7 py-3.5 rounded-xl transition-colors w-full sm:w-auto">
+                    Read 6 Dogfooding Iterations &darr;
+                </a>
+            </div>
+        </div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <img src="images/schedulehub_hero.png" alt="ScheduleHub Desktop Dark Mode and Mobile Light Mode Overview" class="w-full h-auto rounded-2xl shadow-2xl border border-white/10">
+        </div>
+    </header>
+
+    <!-- 4-Column Project Metadata -->
+    <section class="max-w-6xl mx-auto px-6 pt-16 pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-left border-b border-gray-200 pb-12">
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-sh mb-3">My Role</h4>
+                <p class="text-gray-900 text-sm font-semibold mb-1.5">Solo Product Designer &amp; AI-Assisted Builder</p>
+                <p class="text-gray-500 text-xs leading-relaxed">PRD, IA, High-Density UI, Design System, Design QA &amp; Deployment.</p>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-sh mb-3">Timeline</h4>
+                <p class="text-gray-900 text-sm font-semibold mb-1.5">4-Day 0&rarr;1 Sprint + Daily Dogfooding</p>
+                <p class="text-gray-500 text-xs leading-relaxed">~73 hrs core build; ~1 hr/day active personal use across Desktop &amp; Mobile.</p>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-sh mb-3">Platform &amp; Stack</h4>
+                <p class="text-gray-900 text-sm font-semibold mb-1.5">Local-First PWA (Desktop &amp; Mobile)</p>
+                <p class="text-gray-500 text-xs leading-relaxed">React 19, TypeScript, Tailwind v4, Dexie.js IndexedDB, Supabase.</p>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold uppercase tracking-wider text-sh mb-3">Core Focus</h4>
+                <ul class="text-gray-600 text-xs space-y-1.5 list-disc list-inside leading-relaxed">
+                    <li>Information Architecture</li>
+                    <li>High-Density UI Craft</li>
+                    <li>WCAG 2.1 AA Design System</li>
+                    <li>Rapid Dogfooding</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Progress Bar -->
+    <div id="sticky-progress" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md py-4 hidden md:block transition-all duration-300 w-full mb-16 shadow-sm border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-6 relative flex items-center justify-between">
+            <div class="absolute left-[5%] right-[5%] top-[35%] h-[2px] bg-gray-200 z-0"></div>
+
+            <a href="#problem" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="problem">
+                <div class="step-circle w-11 h-11 rounded-full border-2 border-sh bg-sh text-white flex items-center justify-center text-sm font-bold transition-colors duration-300 tabular">1</div>
+                <span class="step-text text-xs font-bold text-gray-900 transition-colors duration-300">The Problem</span>
+            </a>
+            <a href="#architecture" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="architecture">
+                <div class="step-circle w-11 h-11 rounded-full border-2 border-gray-300 bg-white text-gray-500 flex items-center justify-center text-sm font-bold transition-colors duration-300 tabular">2</div>
+                <span class="step-text text-xs font-medium text-gray-500 transition-colors duration-300">System &amp; IA</span>
+            </a>
+            <a href="#decisions" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="decisions">
+                <div class="step-circle w-11 h-11 rounded-full border-2 border-gray-300 bg-white text-gray-500 flex items-center justify-center text-sm font-bold transition-colors duration-300 tabular">3</div>
+                <span class="step-text text-xs font-medium text-gray-500 transition-colors duration-300">UX Decisions</span>
+            </a>
+            <a href="#dogfooding" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="dogfooding">
+                <div class="step-circle w-11 h-11 rounded-full border-2 border-gray-300 bg-white text-gray-500 flex items-center justify-center text-sm font-bold transition-colors duration-300 tabular">4</div>
+                <span class="step-text text-xs font-medium text-gray-500 transition-colors duration-300">Dogfooding</span>
+            </a>
+            <a href="#design-system" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="design-system">
+                <div class="step-circle w-11 h-11 rounded-full border-2 border-gray-300 bg-white text-gray-500 flex items-center justify-center text-sm font-bold transition-colors duration-300 tabular">5</div>
+                <span class="step-text text-xs font-medium text-gray-500 transition-colors duration-300">Design System</span>
+            </a>
+            <a href="#outcomes" class="progress-step relative z-10 flex flex-col items-center gap-2 group cursor-pointer" data-target="outcomes">
+                <div class="step-circle w-11 h-11 rounded-full border-2 border-gray-300 bg-white text-gray-500 flex items-center justify-center text-sm font-bold transition-colors duration-300 tabular">6</div>
+                <span class="step-text text-xs font-medium text-gray-500 transition-colors duration-300">Outcomes</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Section 1: The Problem -->
+    <section id="problem" class="mb-28 scroll-mt-28">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-sh mb-3">01 / Problem Definition</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-5">Four Great Tools, One Broken Workflow</h2>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    Before ScheduleHub, my personal workflow relied on juggling four separate apps every single day. Each excelled at one slice of productivity, yet switching between them broke the link between long-term goals, daily schedules, and quick notes.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                    <div class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center font-bold text-gray-900 text-sm mb-4">N</div>
+                    <h3 class="text-base font-bold text-gray-900 mb-2">Notion</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Rich documentation and notes, yet rigid calendar views and constrained table editing slow down rapid planning.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                    <div class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center font-bold text-emerald-700 text-sm mb-4">X</div>
+                    <h3 class="text-base font-bold text-gray-900 mb-2">Excel</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Powerful grid modeling for multi-year plans, yet zero calendar sync and weak smart automation for recurring work.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                    <div class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center font-bold text-amber-600 text-sm mb-4">K</div>
+                    <h3 class="text-base font-bold text-gray-900 mb-2">Google Keep</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Fastest place to jot an idea, yet lacks structured text formatting, nested checklists, tables, and action linking.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                    <div class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center font-bold text-blue-600 text-sm mb-4">C</div>
+                    <h3 class="text-base font-bold text-gray-900 mb-2">Google Calendar</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Reliable daily timeline, yet high-friction multi-step event creation makes quick task tweaks feel tedious.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-4 md:p-6 shadow-sm">
+                <img src="images/schedulehub_problem.png" alt="From Fragmented Tools to Unified ScheduleHub Workflow" class="w-full h-auto rounded-xl" loading="lazy">
+                <p class="text-xs text-gray-500 text-center mt-4">Synthesizing 4 fragmented daily apps into a single Local-First behavioral workspace where goals, schedules, habits, and notes share one relational state.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: System Architecture & IA -->
+    <section id="architecture" class="bg-sh-light py-24 mb-28 scroll-mt-24 border-y border-indigo-100/70">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-sh mb-3">02 / System &amp; Information Architecture</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-5">One Closed Behavioral Loop Across Time Horizons</h2>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    Instead of building a feature checklist, I architected ScheduleHub around a continuous loop connecting multi-year direction down to daily execution and back to periodic reflection.
+                </p>
+            </div>
+
+            <!-- Native HTML + SVG Behavioral Loop Diagram -->
+            <div class="bg-white rounded-3xl border border-indigo-100 p-6 md:p-10 shadow-sm mb-12">
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+                    <!-- Node 1 -->
+                    <div class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                        <span class="inline-block text-[11px] font-bold text-sh bg-indigo-50 border border-indigo-200 rounded-full px-2 py-0.5 mb-2 tabular">01</span>
+                        <h4 class="text-sm font-bold text-gray-900 mb-1">North Star</h4>
+                        <p class="text-xs text-gray-500 leading-snug">Multi-year targets &amp; pace tracking</p>
+                    </div>
+                    <svg class="w-5 h-5 text-indigo-400 shrink-0 self-center rotate-90 lg:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+
+                    <!-- Node 2 -->
+                    <div class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                        <span class="inline-block text-[11px] font-bold text-sh bg-indigo-50 border border-indigo-200 rounded-full px-2 py-0.5 mb-2 tabular">02</span>
+                        <h4 class="text-sm font-bold text-gray-900 mb-1">Annual Roadmap</h4>
+                        <p class="text-xs text-gray-500 leading-snug">Year &amp; age matrix, themes</p>
+                    </div>
+                    <svg class="w-5 h-5 text-indigo-400 shrink-0 self-center rotate-90 lg:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+
+                    <!-- Node 3 -->
+                    <div class="flex-1 bg-indigo-50/70 border border-indigo-300 rounded-2xl p-4 text-center">
+                        <span class="inline-block text-[11px] font-bold text-white bg-sh rounded-full px-2 py-0.5 mb-2 tabular">03</span>
+                        <h4 class="text-sm font-bold text-gray-900 mb-1">Monthly Schedule</h4>
+                        <p class="text-xs text-gray-600 leading-snug">7 blocks + Sun–Sat calendar</p>
+                    </div>
+                    <svg class="w-5 h-5 text-indigo-400 shrink-0 self-center rotate-90 lg:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+
+                    <!-- Node 4 -->
+                    <div class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                        <span class="inline-block text-[11px] font-bold text-sh bg-indigo-50 border border-indigo-200 rounded-full px-2 py-0.5 mb-2 tabular">04</span>
+                        <h4 class="text-sm font-bold text-gray-900 mb-1">Daily &amp; Habits</h4>
+                        <p class="text-xs text-gray-500 leading-snug">24h todos + 4-state matrix</p>
+                    </div>
+                    <svg class="w-5 h-5 text-indigo-400 shrink-0 self-center rotate-90 lg:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+
+                    <!-- Node 5 -->
+                    <div class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                        <span class="inline-block text-[11px] font-bold text-sh bg-indigo-50 border border-indigo-200 rounded-full px-2 py-0.5 mb-2 tabular">05</span>
+                        <h4 class="text-sm font-bold text-gray-900 mb-1">Jot Notes</h4>
+                        <p class="text-xs text-gray-500 leading-snug">Capture &rarr; 1-click schedule</p>
+                    </div>
+                    <svg class="w-5 h-5 text-indigo-400 shrink-0 self-center rotate-90 lg:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+
+                    <!-- Node 6 -->
+                    <div class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                        <span class="inline-block text-[11px] font-bold text-sh bg-indigo-50 border border-indigo-200 rounded-full px-2 py-0.5 mb-2 tabular">06</span>
+                        <h4 class="text-sm font-bold text-gray-900 mb-1">Periodic Review</h4>
+                        <p class="text-xs text-gray-500 leading-snug">Wk / Mo / Qtr / Yr synthesis</p>
+                    </div>
+                </div>
+
+                <!-- Return Loop SVG Arrow (Desktop) -->
+                <div class="hidden lg:block mt-4 px-8">
+                    <svg viewBox="0 0 1000 54" class="w-full h-12 overflow-visible" aria-hidden="true">
+                        <path d="M930,4 L930,28 Q930,40 918,40 L82,40 Q70,40 70,28 L70,10" fill="none" stroke="#6366F1" stroke-width="2" stroke-dasharray="6 5"></path>
+                        <polygon points="70,2 63,14 77,14" fill="#6366F1"></polygon>
+                        <rect x="315" y="25" width="370" height="28" rx="14" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"></rect>
+                        <text x="500" y="43" text-anchor="middle" fill="#4338CA" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">
+                            Closed Feedback Loop: Next-period priorities sync back to North Star &amp; Annual Goals
+                        </text>
+                    </svg>
+                </div>
+                <p class="lg:hidden text-xs font-semibold text-sh bg-indigo-50 border border-indigo-200 rounded-xl px-4 py-2.5 mt-4 text-center">
+                    &circlearrowleft; Periodic Review feeds next-period priorities directly back into North Star &amp; Annual Goals.
+                </p>
+
+                <!-- Intentional Device IA Split -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 pt-8 border-t border-gray-100">
+                    <div class="bg-slate-900 text-white rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Desktop IA</span>
+                            <span class="text-xs font-mono text-slate-300 bg-white/10 px-2.5 py-0.5 rounded-full tabular">&gt;= 768px</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">Holistic Monthly Overview</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Defaults to <span class="font-semibold text-white">Monthly Schedule</span>, leveraging wide screens to display all 7 structured sidebar blocks beside the full Sun–Sat execution calendar, keyboard shortcuts (<span class="font-mono text-xs bg-white/10 px-1.5 py-0.5 rounded">Cmd+K</span>, <span class="font-mono text-xs bg-white/10 px-1.5 py-0.5 rounded">Ctrl+C/V</span>), and cross-day drag-and-drop.
+                        </p>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 text-gray-900 rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sh">Mobile IA</span>
+                            <span class="text-xs font-mono text-indigo-700 bg-white border border-indigo-200 px-2.5 py-0.5 rounded-full tabular">&lt; 768px</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">Today Focus View</h4>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Defaults to a calm <span class="font-semibold text-gray-900">Today</span> agenda showing North Star progress, due Remarks, timed daily todos, and quick habit toggles behind a 5-tab bottom bar. This avoids shrinking a dense monthly grid onto a phone screen.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Low-Fidelity Wireframes Showcase -->
+            <div class="mt-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Structure Before Polish: Low-Fidelity Wireframes</h3>
+                    <p class="text-sm md:text-base text-gray-600">
+                        Before tuning colors or animations, I mapped information density, navigation hierarchy, and responsive breakpoints in grayscale wireframes. Click any frame to enlarge.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-6 bg-white p-3 rounded-2xl border border-gray-200 shadow-sm">
+                        <img src="images/desktop-monthly%201.png" alt="Desktop Monthly Schedule Low-Fidelity Wireframe" class="w-full h-auto rounded-lg border border-gray-100" loading="lazy">
+                        <p class="text-xs font-medium text-gray-500 text-center mt-2.5">Desktop Monthly Schedule &bull; 7 Sidebar Blocks + Calendar Grid</p>
+                    </div>
+                    <div class="lg:col-span-6 bg-white p-3 rounded-2xl border border-gray-200 shadow-sm">
+                        <img src="images/desktop-regular%201.png" alt="Desktop Regular Habit Matrix Low-Fidelity Wireframe" class="w-full h-auto rounded-lg border border-gray-100" loading="lazy">
+                        <p class="text-xs font-medium text-gray-500 text-center mt-2.5">Regular Detail &bull; 4-State Habit Matrix Layout</p>
+                    </div>
+                    <div class="lg:col-span-5 bg-white p-3 rounded-2xl border border-gray-200 shadow-sm">
+                        <img src="images/desktop-annual%201.png" alt="Desktop Annual Roadmap Low-Fidelity Wireframe" class="w-full h-auto rounded-lg border border-gray-100" loading="lazy">
+                        <p class="text-xs font-medium text-gray-500 text-center mt-2.5">Multi-Year Annual Roadmap Wireframe</p>
+                    </div>
+                    <div class="lg:col-span-5 bg-white p-3 rounded-2xl border border-gray-200 shadow-sm">
+                        <img src="images/desktop-notes%201.png" alt="Desktop Jot Notes Low-Fidelity Wireframe" class="w-full h-auto rounded-lg border border-gray-100" loading="lazy">
+                        <p class="text-xs font-medium text-gray-500 text-center mt-2.5">Single-Column Jot Notes Wireframe</p>
+                    </div>
+                    <div class="lg:col-span-2 md:col-span-2 bg-white p-3 rounded-2xl border border-gray-200 shadow-sm flex flex-col items-center">
+                        <img src="images/mobile-today%201.png" alt="Mobile Today Focus Low-Fidelity Wireframe" class="w-full max-w-[190px] lg:max-w-full h-auto rounded-lg border border-gray-100" loading="lazy">
+                        <p class="text-xs font-medium text-gray-500 text-center mt-2.5">Mobile Today View</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Key Product & UX Decisions -->
+    <section id="decisions" class="mb-28 scroll-mt-28">
+        <div class="max-w-6xl mx-auto px-6 space-y-24">
+            <div class="text-center max-w-3xl mx-auto">
+                <p class="text-xs font-bold uppercase tracking-widest text-sh mb-3">03 / Key UX Decisions &amp; Trade-Offs</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-5">Designing Calm Clarity Inside High-Density Tools</h2>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    All screenshots below are captured directly from the live English Sandbox Demo. Each highlights a deliberate architectural or interaction trade-off.
+                </p>
+            </div>
+
+            <!-- Decision 1: Monthly Schedule -->
+            <div class="space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">Decision 01</span>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-4 mb-3">Visual Hierarchy &amp; Semantic Separation in High-Density UI</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            High-density calendars quickly collapse into rainbow noise when domain categories and task statuses compete visually. I enforced a strict visual grammar: <strong class="text-gray-900">Category Tags</strong> use thin-bordered, low-saturation pills across 13 rotating hues, while the <strong class="text-gray-900">5 Semantic Statuses</strong> (Pending, Done, Urgent, Reminder, Event) own status dots and soft tinted fills.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 bg-gray-50 p-5 rounded-2xl border border-gray-200 text-sm space-y-2">
+                        <p class="text-gray-700"><span class="font-bold text-gray-900">History Protection:</span> Editing the 7 collapsible blocks never mutates past months, yet automatically inherits forward to future months.</p>
+                        <p class="text-gray-700"><span class="font-bold text-gray-900">Zero-Friction Planning:</span> Smart Rollover rescues unfinished todos from the last 7 days, Remarks auto-project due dates, and typing <span class="font-mono text-xs bg-white border border-gray-200 px-1.5 py-0.5 rounded tabular">14:00-15:30</span> auto-parses and sorts chronologically.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-3 md:p-4 rounded-2xl border border-gray-200 shadow-sm">
+                    <img src="images/schedulehub_monthly.png" alt="ScheduleHub Monthly Schedule Interface" class="w-full h-auto rounded-xl border border-gray-200" loading="lazy">
+                    <p class="text-xs text-gray-500 text-center mt-3">Live Desktop Monthly Schedule showing 7 collapsible sections, Smart Rollover banner, Remarks projection, category pills, and tabular 24h time tags.</p>
+                </div>
+            </div>
+
+            <!-- Decision 2: Regular Matrix -->
+            <div class="space-y-8 pt-8 border-t border-gray-100">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">Decision 02</span>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-4 mb-3">4-State Habit Matrix That Respects Real Life</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Binary checkboxes punish users whenever travel, illness, or rest days interrupt a streak. I designed 4 visually distinct states: <strong class="text-gray-900">Checked</strong>, <strong class="text-gray-900">Unchecked</strong>, <strong class="text-gray-900">Skipped</strong> (explicitly excluded from completion denominators), and diagonally hatched <strong class="text-gray-900">Non-scheduled N/A</strong> days.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 bg-gray-50 p-5 rounded-2xl border border-gray-200 text-sm space-y-2">
+                        <p class="text-gray-700"><span class="font-bold text-gray-900">Vertical Scan Alignment:</span> All daily, weekly, and monthly rates use <span class="font-mono text-xs bg-white border border-gray-200 px-1.5 py-0.5 rounded">tabular-nums</span> so columns stay perfectly aligned.</p>
+                        <p class="text-gray-700"><span class="font-bold text-gray-900">Ergonomic Batch Control:</span> Hold-and-drag painting, right-click skip, and 1-click week/column batch toggles replace 20–30 repetitive clicks with a single gesture.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-3 md:p-4 rounded-2xl border border-gray-200 shadow-sm">
+                    <img src="images/schedulehub_regular.png" alt="ScheduleHub 4-State Habit Matrix" class="w-full h-auto rounded-xl border border-gray-200" loading="lazy">
+                    <p class="text-xs text-gray-500 text-center mt-3">Live 4-state Regular Matrix synced bidirectionally with Monthly Schedule, featuring hatched N/A cells and denominator-safe Skipped states.</p>
+                </div>
+            </div>
+
+            <!-- Decision 3: Local-First PKM + Microinteraction GIF -->
+            <div class="space-y-8 pt-8 border-t border-gray-100">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">Decision 03</span>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-4 mb-3">Local-First Speed as a UX Decision &amp; Capture-to-Action Notes</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            High-frequency actions (checking boxes, dragging tasks, quick capture) shatter flow state if every click waits on a remote server. Writing to <strong class="text-gray-900">IndexedDB (Dexie.js)</strong> first delivers sub-16ms responses and full offline access, while background delta sync reconciles with Supabase when online.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 bg-gray-50 p-5 rounded-2xl border border-gray-200 text-sm space-y-2">
+                        <p class="text-gray-700"><span class="font-bold text-gray-900">Media Without Bloat:</span> Screenshots and cross-platform voice memos (<span class="tabular">1x / 1.5x / 2x</span>) store as native Blobs plus Private Signed URLs instead of heavy Markdown Base64 strings.</p>
+                        <p class="text-gray-700"><span class="font-bold text-gray-900">Capture &rarr; Schedule:</span> Any note line converts into a dated Todo, Task, or Weekly Goal with bidirectional <span class="font-mono text-xs bg-white border border-gray-200 px-1.5 py-0.5 rounded">source_note_id</span> jump-back.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-3 md:p-4 rounded-2xl border border-gray-200 shadow-sm">
+                    <img src="images/schedulehub_notes.png" alt="ScheduleHub Single-Column Jot Notes Editor" class="w-full h-auto rounded-xl border border-gray-200" loading="lazy">
+                    <p class="text-xs text-gray-500 text-center mt-3">Single-column WYSIWYG Jot Notes with independent note tags, scheduled-item backlinks, crisp embedded diagrams, and native voice memo playback.</p>
+                </div>
+
+                <!-- Microinteraction GIF Showcase -->
+                <div class="bg-slate-950 rounded-2xl p-5 md:p-8 border border-slate-800 shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-indigo-300">Live Micro-Interaction Walkthrough</span>
+                        <span class="text-xs text-slate-400">Real-time capture, scheduling &amp; instant Local-First response</span>
+                    </div>
+                    <img src="images/schedulehub_microinteraction.gif" alt="ScheduleHub Micro-Interaction Demo GIF" class="w-full h-auto rounded-xl border border-white/10 bg-slate-900" loading="lazy">
+                    <p class="text-xs text-slate-400 text-center mt-4">Recorded directly from the live app to demonstrate zero-lag Local-First interactions. Click to inspect enlarged.</p>
+                </div>
+            </div>
+
+            <!-- Decision 4: Annual + North Star & Mobile Focus -->
+            <div class="space-y-8 pt-8 border-t border-gray-100">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">Decision 04</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-4 mb-3">Connecting Multi-Year Vision to Mobile Daily Focus</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        On Desktop, the <strong class="text-gray-900">Annual Roadmap</strong> pairs frozen year/age columns with <strong class="text-gray-900">North Star Countdown</strong> cards comparing Goal % vs. Time Elapsed % across both ascending (savings) and descending (weight loss) goals, complete with a 1-click privacy mask. On Mobile, the same underlying data simplifies into a thumb-friendly <strong class="text-gray-900">Today Focus View</strong> with a 5-tab bar and &ge;16px inputs to prevent iOS auto-zoom.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 bg-gray-50 p-3 md:p-4 rounded-2xl border border-gray-200 shadow-sm">
+                        <img src="images/schedulehub_annual.png" alt="ScheduleHub Multi-Year Annual Roadmap and North Star Countdown" class="w-full h-auto rounded-xl border border-gray-200" loading="lazy">
+                        <p class="text-xs text-gray-500 text-center mt-3">Multi-Year Annual Roadmap with auto-calculated age ranges, North Star dual progress bars, monthly pace, and 1-click privacy toggle.</p>
+                    </div>
+                    <div class="lg:col-span-4 flex flex-col items-center">
+                        <div class="bg-slate-900 p-3 rounded-[2.2rem] shadow-xl border border-slate-700 w-full max-w-[290px]">
+                            <img src="images/schedulehub_mobile_today.png" alt="ScheduleHub Mobile Today Focus View" class="w-full h-auto rounded-[1.6rem] bg-white" loading="lazy">
+                        </div>
+                        <p class="text-xs text-gray-500 text-center mt-4 max-w-[290px]">Mobile Today Focus View (&lt;768px): compact North Star bar, due Remarks, timed todos, quick habit toggles, and bottom 5-tab nav.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Dogfooding & Rapid Iteration -->
+    <section id="dogfooding" class="bg-gray-50 py-24 mb-28 scroll-mt-24 border-y border-gray-200">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-sh mb-3">04 / Dogfooding &amp; Continuous Iteration</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-5">6 Real-World Fixes Born From Daily Use</h2>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    ScheduleHub is not a static Figma mockup. I use it roughly <strong class="text-gray-900">1 hour every day</strong> across Desktop and iOS Safari/Chrome to manage real tasks, habits, and notes. Dogfooding exposed 35+ subtle UX edge cases that spec reviews alone never catch.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Case 1 -->
+                <article class="bg-white rounded-2xl border border-gray-200 p-7 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-bold text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">Case 01 &bull; Notes UX</span>
+                            <span class="text-xs text-gray-400 tabular">Dec 16–17, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Notes De-Cluttering &amp; Mobile Anti-Loss Storage</h3>
+                        <div class="space-y-3 text-sm leading-relaxed">
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Friction:</span> Switching between Edit/Split/Preview modes broke capture flow; mobile browsers discarded unsaved text on app switch; deleting multiple notes was tedious.</p>
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Iteration:</span> Rebuilt as a single-column WYSIWYG editor, added synchronous Emergency Draft flush on <code class="text-xs bg-gray-100 px-1 py-0.5 rounded">visibilitychange</code>/<code class="text-xs bg-gray-100 px-1 py-0.5 rounded">pagehide</code>, long-press batch delete, and isolated <code class="text-xs bg-gray-100 px-1 py-0.5 rounded">note_tags</code>.</p>
+                        </div>
+                    </div>
+                    <p class="mt-5 pt-4 border-t border-gray-100 text-xs font-semibold text-emerald-700">Impact: Zero mode-switching friction and reliable mobile capture with no lost drafts.</p>
+                </article>
+
+                <!-- Case 2 -->
+                <article class="bg-white rounded-2xl border border-gray-200 p-7 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-bold text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">Case 02 &bull; Rich Media</span>
+                            <span class="text-xs text-gray-400 tabular">Dec 17, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Lossless Long Screenshots &amp; Direct-Manipulation Tables</h3>
+                        <div class="space-y-3 text-sm leading-relaxed">
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Friction:</span> Uniform image resizing blurred fine text in mobile scrolling screenshots; table drag handles misaligned and lacked row/column reordering or outside-click close.</p>
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Iteration:</span> Kept images &le;2MB &amp; &le;2560px 100% lossless (above threshold: width-only cap at 0.92 quality); added drag ghost previews, header row/col toggles, and click-outside dismissal.</p>
+                        </div>
+                    </div>
+                    <p class="mt-5 pt-4 border-t border-gray-100 text-xs font-semibold text-emerald-700">Impact: Razor-sharp long screenshots and effortless direct manipulation for structured tables.</p>
+                </article>
+
+                <!-- Case 3 -->
+                <article class="bg-white rounded-2xl border border-gray-200 p-7 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-bold text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">Case 03 &bull; Accessibility</span>
+                            <span class="text-xs text-gray-400 tabular">Dec 17, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Full-Site WCAG 2.1 AA Audit &amp; Mobile Touch Polish</h3>
+                        <div class="space-y-3 text-sm leading-relaxed">
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Friction:</span> Weak Dark Mode secondary contrast, reused tag colors after deletions, tiny mobile tap targets, and inputs &lt;16px triggering forced iOS Safari zoom.</p>
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Iteration:</span> Enforced &ge;11px floor, recalibrated Dark Mode text and 5 status colors to AA, added hatched N/A cells, fixed 13-color palette recycling, bumped mobile inputs to &ge;16px, and persisted active tab on refresh.</p>
+                        </div>
+                    </div>
+                    <p class="mt-5 pt-4 border-t border-gray-100 text-xs font-semibold text-emerald-700">Impact: High information density without eye strain or accidental mobile taps.</p>
+                </article>
+
+                <!-- Case 4 -->
+                <article class="bg-white rounded-2xl border border-gray-200 p-7 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-bold text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">Case 04 &bull; Ergonomics</span>
+                            <span class="text-xs text-gray-400 tabular">Dec 18, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">OS-Level Muscle Memory &amp; Date Picker Fixes</h3>
+                        <div class="space-y-3 text-sm leading-relaxed">
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Friction:</span> Re-typing monthly goals dropped tags/colors; scrolling long category menus closed them; setting cross-year Remark dates (e.g., 2027/01/01) prematurely dismissed popovers.</p>
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Iteration:</span> Dropped custom multi-select in favor of native drag-select + <code class="text-xs bg-gray-100 px-1 py-0.5 rounded">Ctrl+C/V</code> (preserving tags/colors via custom MIME payload), added global Undo/Redo, and built controlled date pickers.</p>
+                        </div>
+                    </div>
+                    <p class="mt-5 pt-4 border-t border-gray-100 text-xs font-semibold text-emerald-700">Impact: Zero learning curve for cross-month planning plus safe reversible edits.</p>
+                </article>
+
+                <!-- Case 5 -->
+                <article class="bg-white rounded-2xl border border-gray-200 p-7 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-bold text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">Case 05 &bull; Habits</span>
+                            <span class="text-xs text-gray-400 tabular">Dec 18, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Habit Matrix: Drag-Paint &amp; Batch Skip Controls</h3>
+                        <div class="space-y-3 text-sm leading-relaxed">
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Friction:</span> Real schedules vary due to travel, illness, or rest weeks. Marking an entire week or habit as Skipped required 20–30 repetitive individual clicks.</p>
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Iteration:</span> Layered drag-paint gesturing, right-click quick skip, and 1-click day/column/week batch skip &amp; restore controls across Desktop and Mobile, all wired into Undo.</p>
+                        </div>
+                    </div>
+                    <p class="mt-5 pt-4 border-t border-gray-100 text-xs font-semibold text-emerald-700">Impact: Reduced 20–30 clicks to 1 gesture while keeping completion rates fair and accurate.</p>
+                </article>
+
+                <!-- Case 6 -->
+                <article class="bg-white rounded-2xl border border-gray-200 p-7 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-bold text-sh bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">Case 06 &bull; Edge Cases</span>
+                            <span class="text-xs text-gray-400 tabular">Dec 19, 2026</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Weight-Loss Goal Formula &amp; Cross-Device 24h Sync</h3>
+                        <div class="space-y-3 text-sm leading-relaxed">
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Friction:</span> Entering a real descending goal (70kg &rarr; 65kg) falsely showed 100% progress under ascending-only math; 24h time tags added on Desktop went missing on Mobile sync.</p>
+                            <p class="text-gray-600"><span class="font-bold text-gray-900">Iteration:</span> Added Baseline directional logic for ascending and descending goals with monthly pace (<span class="tabular">/mo</span>), plus delta backfill and mobile IME compatibility for 24h time tags.</p>
+                        </div>
+                    </div>
+                    <p class="mt-5 pt-4 border-t border-gray-100 text-xs font-semibold text-emerald-700">Impact: Trustworthy goal math and seamless cross-device time-tag parity.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: 0→1 Evolution & Design System -->
+    <section id="design-system" class="mb-28 scroll-mt-28">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-sh mb-3">05 / 0&rarr;1 Evolution &amp; Design System</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-5">Phased Delivery Backed by Formal Design Tokens</h2>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    Shipping a complex system solo required disciplined phasing and a tokenized component architecture ready for Figma handoff.
+                </p>
+            </div>
+
+            <!-- 4-Phase Evolution Timeline -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+                <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                    <span class="text-xs font-bold text-sh uppercase tracking-wider">Phase 1 &bull; MVP Core</span>
+                    <h4 class="text-base font-bold text-gray-900 mt-2 mb-2">Unified Foundation</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">Light/Dark Tokens, Dexie.js store, 7-block Monthly Schedule, Regular Matrix, single-column Notes, Mobile Today, Supabase sync &amp; JSON backup.</p>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                    <span class="text-xs font-bold text-sh uppercase tracking-wider">Phase 2 &bull; Horizons</span>
+                    <h4 class="text-base font-bold text-gray-900 mt-2 mb-2">Cross-Scale Sync</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">Multi-Year Annual Roadmap with auto age intervals &amp; Monthly sync, 7-day Smart Rollover, and Remarks due-date countdown projection.</p>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                    <span class="text-xs font-bold text-sh uppercase tracking-wider">Phase 3 &bull; Closure</span>
+                    <h4 class="text-base font-bold text-gray-900 mt-2 mb-2">Action &amp; Review</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">Weekly/Monthly/Quarterly/Yearly Review workbench, note-line to schedule conversion, dual-mode <span class="font-mono">Cmd+K</span> palette, and rich media/tables upgrade.</p>
+                </div>
+                <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-6 shadow-sm">
+                    <span class="text-xs font-bold text-sh uppercase tracking-wider">Phase 4 &bull; Precision</span>
+                    <h4 class="text-base font-bold text-gray-900 mt-2 mb-2">North Star &amp; 24h</h4>
+                    <p class="text-xs text-gray-700 leading-relaxed">Bidirectional North Star Countdown with privacy mask, smart auto-parsed 24h time tags, and Portfolio English Sandbox + Figma Tokens export.</p>
+                </div>
+            </div>
+
+            <!-- Design System Showcase -->
+            <div class="bg-gray-50 p-3 md:p-5 rounded-2xl border border-gray-200 shadow-sm">
+                <img src="images/schedulehub_design_system.png" alt="ScheduleHub Design System Tokens and Components Board" class="w-full h-auto rounded-xl border border-gray-200" loading="lazy">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 px-2">
+                    <p class="text-xs text-gray-600">Dedicated <code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded">/design-system</code> specification featuring Light/Dark tokens, WCAG 2.1 AA contrast ratios, W3C JSON export, and 11 core primitives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Evidence & Reflections -->
+    <section id="outcomes" class="bg-slate-950 text-white py-24 mb-0 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-indigo-300 mb-3">06 / Delivery Evidence &amp; Reflections</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">From Static Prototype to Live Daily Tool</h2>
+                <p class="text-slate-400 text-base md:text-lg">
+                    Honest solo-product metrics capturing build velocity, technical rigor, and real-use design iteration.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="bg-slate-900 p-7 rounded-2xl border border-slate-800 text-center">
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-indigo-400 mb-3 tabular">35+</h3>
+                    <p class="text-base font-bold mb-1.5">Dogfooding UX Fixes</p>
+                    <p class="text-slate-400 text-xs leading-relaxed">Real friction resolved across Desktop &amp; iOS Safari/Chrome daily use.</p>
+                </div>
+                <div class="bg-slate-900 p-7 rounded-2xl border border-slate-800 text-center">
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-emerald-400 mb-3 tabular">&lt;16ms</h3>
+                    <p class="text-base font-bold mb-1.5">Local-First Writes</p>
+                    <p class="text-slate-400 text-xs leading-relaxed">100% offline-ready PWA powered by Dexie.js IndexedDB + cloud sync.</p>
+                </div>
+                <div class="bg-slate-900 p-7 rounded-2xl border border-slate-800 text-center">
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-indigo-400 mb-3 tabular">8&times;</h3>
+                    <p class="text-base font-bold mb-1.5">Schema Migrations</p>
+                    <p class="text-slate-400 text-xs leading-relaxed">Seamless Dexie v1&rarr;v8 upgrades across 14 local entity tables.</p>
+                </div>
+                <div class="bg-slate-900 p-7 rounded-2xl border border-slate-800 text-center">
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-emerald-400 mb-3 pt-1">WCAG AA</h3>
+                    <p class="text-base font-bold mb-1.5">Dual-Theme System</p>
+                    <p class="text-slate-400 text-xs leading-relaxed">Light &amp; Dark contrast calibrated; 10 core commits in 4-day sprint (~73 hrs).</p>
+                </div>
+            </div>
+
+            <!-- Reflections Box -->
+            <div class="max-w-4xl mx-auto bg-slate-900/90 border border-slate-800 rounded-3xl p-8 md:p-12 mb-14">
+                <h3 class="text-2xl font-bold text-white mb-5">Reflection: Solo Product Designer &times; AI-Assisted Execution</h3>
+                <p class="text-slate-300 leading-loose text-base md:text-lg mb-5">
+                    AI dramatically compressed the distance between wireframing and working software, allowing one designer to ship a Local-First PWA with cloud sync in days rather than quarters. Yet building ScheduleHub reinforced that <strong class="text-white">AI cannot substitute for product judgment or UX empathy</strong>.
+                </p>
+                <p class="text-slate-300 leading-loose text-base md:text-lg">
+                    Every breakthrough came from human decisions: keeping category tags visually separate from status fills, refusing custom multi-select in favor of native <span class="font-mono text-sm text-indigo-300">Ctrl+C/V</span>, spotting a weight-loss math bug with real data, and protecting long-screenshot readability on mobile. In the AI era, the designer's sharpest edge is framing the right problem, writing clear systems specifications, and holding the bar on interaction craft.
+                </p>
+            </div>
+
+            <!-- Bottom Live Product CTA -->
+            <div class="text-center">
+                <a href="https://schedulehub-rosy.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-sh hover:bg-indigo-500 text-white font-semibold px-8 py-4 rounded-xl transition-colors shadow-lg shadow-indigo-950/60">
+                    Try ScheduleHub Live
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+                <p class="text-xs text-slate-400 mt-4">Opens the live deployed app in a new tab.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 py-16 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
+            <div class="col-span-1 flex flex-col gap-6">
+                <a href="index.html" class="flex items-center gap-4 group hover:opacity-80 transition-opacity w-fit">
+                    <img src="images/self_thumbnail.jpg" alt="Edyth Wong" class="w-16 h-16 rounded-full object-cover shadow-sm" loading="lazy">
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-lg group-hover:text-gray-700">Edyth Wong</h4>
+                        <p class="text-sm text-gray-500">User Experience | Digital Product &amp; Service Design</p>
+                    </div>
+                </a>
+                <div class="flex gap-4">
+                    <a href="index.html" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1">Works</a>
+                    <a href="about.html" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1">About</a>
+                    <a href="CV_Edyth Wong.pdf" target="_blank" class="text-sm font-semibold text-gray-600 hover:text-gray-900 transition-colors pb-1">Resume</a>
+                </div>
+            </div>
+            <div class="col-span-1 md:col-span-2 md:pl-12">
+                <h5 class="text-sm font-semibold text-gray-400 mb-6 uppercase tracking-wider">See next projects</h5>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <a href="trip.html" class="flex items-center gap-4 bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md transition-shadow group">
+                        <img src="images/proj_trip.jpg" alt="Trip.com" class="w-16 h-16 rounded object-cover border border-gray-100" loading="lazy">
+                        <span class="font-semibold text-gray-700 group-hover:text-black">Trip.com</span>
+                    </a>
+                    <a href="storius.html" class="flex items-center gap-4 bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md transition-shadow group">
+                        <img src="images/proj_storius.jpg" alt="Storius" class="w-16 h-16 rounded object-cover border border-gray-100" loading="lazy">
+                        <span class="font-semibold text-gray-700 group-hover:text-black">Storius</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS for Sticky Progress Bar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const steps = document.querySelectorAll('.progress-step');
+            const observerOptions = { root: null, rootMargin: '-20% 0px -60% 0px', threshold: 0 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetId = entry.target.getAttribute('id');
+                        steps.forEach(step => {
+                            const circle = step.querySelector('.step-circle');
+                            const text = step.querySelector('.step-text');
+                            if (step.getAttribute('data-target') === targetId) {
+                                circle.classList.remove('bg-white', 'text-gray-500', 'border-gray-300');
+                                circle.classList.add('bg-sh', 'text-white', 'border-sh');
+                                text.classList.remove('text-gray-500', 'font-medium');
+                                text.classList.add('text-gray-900', 'font-bold');
+                            } else {
+                                circle.classList.add('bg-white', 'text-gray-500', 'border-gray-300');
+                                circle.classList.remove('bg-sh', 'text-white', 'border-sh');
+                                text.classList.add('text-gray-500', 'font-medium');
+                                text.classList.remove('text-gray-900', 'font-bold');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+            sections.forEach(section => { observer.observe(section); });
+        });
+    </script>
+
+    <!-- Image Zoom Modal -->
+    <div id="globalImageModal" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center backdrop-blur-sm cursor-zoom-out">
+        <button id="closeGlobalModal" aria-label="Close enlarged image" class="absolute top-6 right-8 text-white text-5xl font-light hover:text-gray-300 transition-colors">&times;</button>
+        <img id="globalModalImg" class="max-w-[92vw] max-h-[88vh] object-contain rounded-lg p-2 transition-transform duration-300" src="" alt="Enlarged View">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('globalImageModal');
+            const modalImg = document.getElementById('globalModalImg');
+            const closeBtn = document.getElementById('closeGlobalModal');
+            const allImages = document.querySelectorAll('img');
+
+            allImages.forEach(img => {
+                if (img.closest('footer') || img.closest('nav') || img.classList.contains('w-16') || img.classList.contains('w-12')) {
+                    return;
+                }
+                img.classList.add('cursor-zoom-in', 'hover:opacity-95', 'transition-all', 'duration-200');
+                img.addEventListener('click', () => {
+                    modalImg.src = img.src;
+                    modalImg.alt = img.alt;
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const hideModal = () => {
+                modal.classList.add('hidden');
+                modalImg.src = '';
+                document.body.style.overflow = '';
+            };
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal || e.target === closeBtn || e.target === modalImg) {
+                    hideModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    hideModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
